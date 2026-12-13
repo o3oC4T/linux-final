@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fd">
+<title>리눅스 기말노트</title>
+<style>*{box-sizing:border-box} :root{--blue:#315cef;--ink:#182443;--sub:#596983;--light:#eff3ff;--line:#dfe5f0;--bg:#f6f8fc;--green:#087752;--red:#be3b35;--shadow:0 3px 10px #20387006}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{line-height:1.45} h1,h2,h3{letter-spacing:-.055em} h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}p+p{margin-top:6px}small,.muted,footer{font-size:14px;color:var(--sub)}
+button,select,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,a,select{touch-action:manipulation}button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}a{color:var(--blue)}button{border:0;padding:0;background:none}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #92adff;outline-offset:3px}
+button:not(:disabled),a{transition:background .15s,border-color .15s,box-shadow .15s,color .15s}code,.mono{font:500 .95em/1.6 Consolas,'SFMono-Regular','Liberation Mono',monospace;letter-spacing:0;word-break:break-word;white-space:pre-wrap}code{padding:.09em .32em;background:#edf1fb;border-radius:5px;color:#253f96}
+.ico{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;vertical-align:-.24em}.row,.between,.cluster,.btn,nav a,.brand,.tile,.mark,.pill,.mini{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.cluster{flex-wrap:wrap}.col{display:grid;gap:14px}.start{align-items:start}.top{margin-top:20px}.top2{margin-top:32px}.grow{flex:1;min-width:0}
+header{background:white;border-bottom:1px solid var(--line)}.head,main,footer{max-width:1136px;padding:0 32px;margin:auto}.head{min-height:76px}.brand{color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.06em;gap:11px}.mark{justify-content:center;background:var(--blue);color:white;width:35px;height:35px;border-radius:10px;box-shadow:inset 0 -3px 0 #213fc455}.mark .ico{width:25px;height:25px;stroke-width:2.2}
+nav{align-self:stretch;display:flex;gap:34px}nav a{position:relative;color:var(--sub);font-size:15px;font-weight:650;gap:7px}nav a.on,nav a:hover,.text:hover{color:var(--blue)}nav .on:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);border-radius:3px}.counter{font-size:12px;background:var(--light);color:var(--blue);border-radius:6px;min-width:21px;text-align:center;padding:1px 4px}
+main{margin-top:32px;min-height:60vh}footer{margin:42px auto 26px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#667690}
+.btn,.mini{min-height:46px;display:inline-flex;justify-content:center;white-space:nowrap;font-weight:700;background:#fff;font-size:15px;padding:0 19px;border:1px solid #d7deeb;border-radius:11px;color:#354565}.mini{font-size:14px;min-height:38px;padding:0 13px;border-radius:9px;gap:7px}.btn:hover,.mini:hover,select:hover{background:#f4f7ff;border-color:#b5c8fe}.primary{color:white;background:var(--blue);border-color:transparent;box-shadow:0 3px 6px #3354ea16}.primary:hover{background:#214add;border-color:transparent}.soft{background:var(--light);border-color:transparent;color:#2f53ca}.soft:hover{background:#e2eaff}.text{font-weight:650;font-size:14px;color:var(--sub)}.link{color:#284fcf;font-weight:650;font-size:14px}
+.hero{position:relative;overflow:hidden;border-radius:23px;isolation:isolate;background:linear-gradient(110deg,#eef2ff 0,#e9f0ff 52%,#dbe7ff);border:1px solid #d6e1fc;padding:32px 40px 34px}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,#809ff82b 1px,transparent 1px),linear-gradient(#809ff82b 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 37%,black)}.art{position:absolute;right:2.8%;width:42%;max-width:432px;top:50%;transform:translateY(-50%);z-index:-1}.art svg{display:block;width:100%}
+.eyebrow{font-size:14px;font-weight:750;color:#3158d2;letter-spacing:-.02em}.hero h1{font-size:37px;font-weight:800;margin:6px 0 7px;letter-spacing:-.065em}.hero p{font-size:16px;color:#465978}.hero .cluster{margin-top:24px;gap:10px}.hero .btn{min-height:48px;padding:0 20px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;margin-top:32px}.sect{margin-bottom:14px;min-height:31px}.sect small{font-size:13px;font-weight:600}.panel,.tile{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel{padding:24px}.tile{padding:16px 19px;gap:16px;text-align:left;width:100%;border-radius:15px;min-height:86px}.tile:hover,.practice:hover{border-color:#b5c7fe;box-shadow:0 4px 16px #1f53b90b;background:#fafcff}
+.tile .ico,.practice>.ico{color:#6c7a94}.num{width:48px;height:49px;background:var(--light);color:#365cde;display:grid;place-items:center;font:700 21px Consolas,monospace;letter-spacing:-.04em;border-radius:12px;flex:none}.tile h3{margin-bottom:3px}.badge,.pill{display:inline-flex;border-radius:7px;background:#f1f4f8;color:#566884;font-size:12px;font-weight:650;line-height:1.7;padding:3px 9px;white-space:nowrap;gap:4px}.badge.do,.pill{background:var(--light);color:#2c51cf}.badge.ok,.ok{background:#e4f7ef;color:var(--green)}.badge.warn,.warn{background:#fff0ee;color:var(--red)}.gold{color:#875300;background:#fff4cf}.gold .ico{width:15px;height:15px;fill:#ffca3d}
+.practices{padding:0 20px;gap:0;overflow:hidden}.practice{display:flex;text-align:left;align-items:center;width:100%;gap:14px;padding:17px 0;min-height:96px}.practice+.practice{border-top:1px solid var(--line)}.practice b{display:block;font-size:16px}.practice small,.tile small{display:block;margin-top:3px;font-size:13.5px}.chip{display:grid;place-items:center;border-radius:12px;flex:none;width:44px;height:44px;color:#c27b06;background:#fff4d7}.chip .ico{height:23px;width:23px}.blue{color:#355ee7;background:#edf2ff}.violet{color:#8652d0;background:#f2edff}.mint{color:#04876d;background:#ddf8ef}
+.bar{height:7px;overflow:hidden;background:#e8edf7;border-radius:8px}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .2s}
+.pagesub{color:var(--sub);margin-top:5px;font-size:15px}select,input,textarea{border:1px solid #d6deed;border-radius:10px;padding:9px 13px;max-width:100%;background:white;outline-color:#91aafe;font-size:15px}select{cursor:pointer;font-weight:600}.prose{max-width:852px;margin:auto}.tools{margin:21px 0 17px}.filter{font-size:14px;border-radius:25px;padding:7px 15px;border:1px solid #dfe5f0;background:white;font-weight:650;color:#4f6081}.filter.on,.filter:hover{border-color:var(--blue);color:white;background:var(--blue)}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) 283px;gap:22px;align-items:start}.quiz{padding:30px}.quiz h2{margin:16px 0 22px;font-size:22px;line-height:1.58}.opts{gap:10px}.opt{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:12px;background:white;text-align:left;padding:13px 16px;font-size:16px;line-height:1.55;width:100%}.opt span:first-child{font-size:14px;border:1px solid #cad3e2;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;color:#526583;flex:none;font-weight:600}.opt.sel,.opt:not(:disabled):hover{border-color:#7592fa;background:#f3f6ff}.opt.sel{box-shadow:0 0 0 1px var(--blue);background:var(--light);color:#1c43bd}.opt.sel span:first-child{background:var(--blue);border-color:var(--blue);color:white}.opt:disabled{opacity:1}.opt.right{background:#eafbF4;border-color:#4fb48b}.opt.bad{border-color:#e47c72;background:#fff4f3}
+textarea{width:100%;min-height:160px;resize:vertical;padding:15px;font-size:16px}.cmd{min-height:89px;background:#172443;color:white;font-size:16px;border:none}.cmd::placeholder{color:#c2cee7}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 18px}.box{background:#f3f5fa;border:1.5px solid transparent;height:36px;border-radius:8px;font-size:14px;font-weight:650;color:#566884}.box.done{color:#294ecf;background:#e6edff}.box.here{border-color:var(--blue);color:#224acf}.box:hover{background:#dce5fe}.mobilemap{display:none}.side .btn{width:100%}.side{padding:20px}.subline{margin:18px 0;border-top:1px solid var(--line)}
+.feedback{margin-top:20px;padding:18px;background:#f5f8ff;border-radius:13px;line-height:1.75}.feedback p{margin-top:9px}.src{display:block;color:#566b8f;font-size:13px;margin-top:13px}.criteria{display:inline-block;padding:3px 9px;background:#fff;border:1px solid #dfe5f4;color:#445e92;border-radius:8px;font-size:14px}.review{scroll-margin:20px}.review h3{margin:9px 0 12px}.typed{white-space:pre-wrap;color:#455371}.sheet{display:grid;gap:16px;margin-top:18px}.big{font-size:32px;font-weight:800;line-height:1.4;color:var(--blue)}.empty{text-align:center;padding:48px 16px}.empty .chip{margin:0 auto 15px}
+.deck{max-width:775px;margin:auto}.flip{min-height:300px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;width:100%;gap:24px;padding:26px;position:relative;background:white;border:1px solid #d6dff5;box-shadow:0 7px 0 #e6ecfa,0 14px 30px #102f740b}.flip .between{width:100%}.flip h2{font-size:24px;line-height:1.6}.flip.answer{background:#eff4ff}.flip:hover{border-color:#a2b7fd}.flip p{font-size:16px;color:#445574;margin-top:12px}.flip .src{margin-top:0}.flashactions{margin-top:26px}.flashactions button{flex:1}.cardno{font-weight:700;color:var(--sub);font-size:14px}.note h3{margin-bottom:9px;font-size:18px}.note p{margin:4px 0}.note{padding:20px 23px}.note .muted{font-size:15px}.note .src{margin-top:9px}.summary{width:100%;border-collapse:collapse;font-size:15px}.summary td,.summary th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.summary th{color:var(--sub);font-size:13px}.summary tr:first-child td{color:var(--blue);font-weight:700}
+.diagram{margin:18px auto;padding:17px 10px;text-align:center;border-radius:13px;border:1px solid var(--line);background:white;color:#2b426b;max-width:620px;letter-spacing:0;font-size:14px;width:100%}.diagram .line{display:flex;align-items:center;justify-content:center;gap:4px}.line i{width:15px;height:2px;background:#91a8db}.node{padding:5px 11px;background:#e9efff;border-radius:7px;font-weight:650}.fork{margin:0 auto;width:52%;border:2px solid #91a8db;border-bottom:0;height:12px;border-radius:9px 9px 0 0}.stem{height:13px;border-left:2px solid #91a8db;width:0;margin:auto}.nets{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.nets div{background:#ebf7ff;border-radius:8px;padding:8px 2px}.nets div+div{background:#ecf9f3}.nets b{display:block;margin-bottom:4px}.notesearch{flex:1;min-width:120px}.feedback .cluster{margin-top:12px}
+#notice:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:6;background:#172443;color:white;border-radius:12px;box-shadow:0 6px 28px #112e5c24;padding:11px 20px;max-width:94%;width:max-content;font-size:14px}
+@media(max-width:940px){.head,main,footer{padding:0 22px}nav{gap:20px}.grid{gap:18px;grid-template-columns:1.35fr 1fr}.art{right:0}.hero{padding:28px}.hero h1{font-size:32px}.hero p{font-size:15px}.tile{gap:12px;padding:15px}.practice{gap:10px}.num{width:41px;height:43px}.paper{grid-template-columns:minmax(0,1fr) 250px;gap:15px}.map{gap:6px}.quiz{padding:22px}.tile small{font-size:13px}}
+@media(max-width:800px){.head{flex-wrap:wrap;gap:4px;padding-top:13px}nav{order:3;width:100%;justify-content:space-between;min-height:48px;gap:5px}nav a{font-size:14px;gap:5px}.grid,.paper{grid-template-columns:1fr}.grid{gap:25px}.art{width:39%}.hero h1{font-size:29px}.hero .btn{padding:0 15px}.hero .cluster{gap:8px}.hero p{font-size:14px}.mobilemap{display:block}.side .map{grid-template-columns:repeat(10,1fr);gap:6px}.side{margin-bottom:10px}.practice{min-height:78px}.head .mini{min-height:34px}main{margin-top:20px}footer{margin-top:30px}}
+@media(max-width:600px){.head,main,footer{padding-left:16px;padding-right:16px}.brand{font-size:18px;gap:8px}.mark{width:31px;height:31px}.hero{padding:22px 18px 20px;border-radius:17px}.hero h1{font-size:25px;line-height:1.35;max-width:60%;margin-top:9px}.hero .eyebrow{font-size:12px}.hero p{font-size:13px;max-width:61%}.hero .cluster{margin-top:18px}.art{width:47%;right:-3%;top:39%}.hero .btn{font-size:14px;padding:0 10px;min-height:43px;flex:1;gap:5px}.hero .btn svg{width:17px}.grid{margin-top:23px}nav a .ico{display:none}nav a{font-size:14px}.counter{min-width:17px;font-size:11px}.tile{gap:11px;padding:14px 12px;min-height:74px}.tile h3{font-size:16px}.tile small{font-size:12px}.tile .ico{display:none}.badge{padding:2px 6px;font-size:11px}.num{width:37px;height:41px;font-size:18px}.col{gap:11px}.sect{margin-bottom:10px}h1{font-size:25px}h2{font-size:19px}.panel{padding:18px}.practices{padding:0 16px}.practice{font-size:14px}.practice small{font-size:13px}.btn{font-size:14px;padding:0 13px;min-height:43px;gap:5px}.mini,select{font-size:13px}.side .map{grid-template-columns:repeat(6,1fr)}.opt{padding:12px 10px;font-size:15px;gap:9px}.quiz h2,.flip h2{font-size:19px}.quiz h2{margin-top:12px}.diagram{font-size:12px;padding:12px 4px}.node{padding:4px 5px}.line i{width:9px}.diagram .line{gap:2px}.nets{gap:4px}.feedback{padding:14px;font-size:15px}.filter{font-size:13px;padding:6px 11px}.tools{gap:6px}.summary{font-size:12px}.summary td,.summary th{padding:7px 3px;overflow-wrap:anywhere}.flashactions{flex-wrap:wrap}.flashactions .btn{padding:0 10px}.flip{min-height:280px}.note .muted{font-size:14px}.note h3{font-size:17px}.bar{height:6px}.prose .btn{font-size:14px}.hide-xs{display:none}.prose .cluster{gap:7px}.top2{margin-top:23px}.row{gap:6px}.pagesub{font-size:14px}footer{font-size:12px}}
+@media(max-width:370px){.hero h1{font-size:22px}.hero .eyebrow{font-size:11px}.hero .btn{padding:0 9px;font-size:13px}.tile small{font-size:11px}.tile{gap:8px}.badge{padding:2px 5px}.num{width:32px}nav a{font-size:13px}.side .map{grid-template-columns:repeat(5,1fr)}}
+@media print{header,footer,button,.noPrint,#notice{display:none!important}body{background:white;color:#111;font-size:11pt}main{margin:0;padding:0;max-width:none}.panel{break-inside:avoid;box-shadow:none;padding:13px}.sheet,.col{display:block}.note,.review{margin:10px 0}.note h3,.review h3{font-size:12pt}.note .muted,.muted{font-size:10pt}.feedback{padding:8px;margin-top:5px}.src{font-size:9pt}.btn,.mini{display:none!important}}
+.diagram .line{display:grid;grid-template-columns:1fr .3fr 1fr .3fr 1fr .3fr 1fr .3fr 1fr;gap:0}.diagram .line i{width:100%}.diagram .node{padding:5px 0}.diagram .stem{width:40.4%;height:10px;margin:0 9.6% 0 auto;border-left:0;border-right:2px solid #91a8db;border-bottom:2px solid #91a8db;border-radius:0 0 7px}.diagram .stem:after{content:'';display:block;width:0;height:8px;border-left:2px solid #91a8db;position:relative;top:9px}.diagram .fork{margin-top:6px}.nets{grid-template-columns:1fr 1fr}
+@media (max-width:600px){.art{top:38%;width:46%}.hero p{max-width:62%}.hero .eyebrow{letter-spacing:-.045em}.hero h1{max-width:55%}}
+@media (max-width:355px){.hero .cluster{gap:5px}.hero .btn{padding:0 6px}.hero .btn .ico{display:none}}
+.ranges{grid-template-columns:1fr 1fr}.ranges .tile{min-height:66px}.ranges .col{gap:10px}
+@media(max-width:800px){.ranges{grid-template-columns:1fr}.ranges .tile{min-height:54px}}@media(max-width:540px){.quiz h2{font-size:18px}.head{min-height:0}.hero p{line-height:1.75}.hero .art{top:36%}}
+</style>
+</head>
+<body>
+<header id="header"></header>
+<div id="notice" role="status"></div>
+<main id="app"></main>
+<footer>리눅스활용및실습 &nbsp;·&nbsp; 기말 대비 예상 문제 <span id="save">학습 기록은 이 브라우저에만 저장됩니다.</span></footer>
+<template id="art"><svg viewBox="0 0 430 224" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<defs>
+  <path id="shine" d="M-3 -13h6v7h3v3h7v6H6v3H3v7h-6V6h-3V3h-7v-6h7v-3h3z"/>
+  <g id="book"><path fill="#182748" d="M0 0h80v4h5v20h-5v4H0v-4h-5V4h5Z"/><path fill="currentColor" d="M0 4h80v3H69v14h11v3H0Z"/><path fill="#fff" d="M18 7h61v14H18z"/><path fill="#cfdaee" d="M24 10h56v3H24zm-6 7h60v4H18z"/><path fill="#fff" d="M5 7h4v14H5z"/></g>
+</defs>
+<g fill="#fff" opacity=".7"><path d="M37 118h9v-8h14v-8h20v8h12v7h9v6H37zM325 57h9v-8h8V39h27v10h15v8h9v7h-68z"/></g>
+<path fill="#a9bff5" d="M65 200h31v-6h254v6h39v5h-16v4H92v-3H65Z"/>
+<g fill="#456bf7"><use href="#shine" x="102" y="41"/><use href="#shine" x="378" y="118" transform="translate(114 35) scale(.7)"/></g>
+<g fill="#ffbc27"><use href="#shine" x="55" y="163"/><use href="#shine" x="300" y="84"/></g>
+<g fill="#6784e6"><path d="M154 72h6v6h-6zM68 69h5v5h-5zM336 92h6v6h-6zM275 38h6v6h-6z"/></g>
+<use href="#book" x="100" y="171" color="#4275f6"/>
+<use href="#book" x="91" y="145" color="#ffb437"/>
+<use href="#book" x="104" y="119" color="#95aafa"/>
+<g transform="translate(130 8) scale(4)">
+<path fill="#152344" d="M16 3h10v1h4v2h3v2h2v3h2v5h1v11h1v3h2v4h1v8h-4v4h-4v1H7v-2H4v-3H1v-9h2v-4h2V16h1v-5h2V8h2V6h2V4h4Z"/>
+<path fill="#304364" d="M9 16v-5h2V9h2V7h4V6h9v1h3v1h-9v1h-3v1h-3v2h-2v4zM3 38v-5h2v-3h2v3H6v3H5v2Z"/>
+<path fill="#fff" d="M13 17h3v-2h5v1h2v2h2v-2h2v-1h5v2h2v3h1v8h-2v2h-2v2h2v2h2v4h1v6H10V33h3v-2h-2v-2H9v-9h2v-2h2Z"/>
+<path fill="#dce8ff" d="M10 22h1v5h2v2h3v1h8v1h-9v1h-3v-2h-2Z"/>
+<path fill="#111e3c" d="M17 20h3v5h-3zm11 0h3v5h-3z"/>
+<path fill="#fff" d="M17 20h1v1h-1zm11 0h1v1h-1z"/>
+<path fill="#ffad96" d="M13 25h4v2h-4zm18 0h3v2h-3z"/>
+<path fill="#d5811a" d="M21 25h7v2h-2v1h-4v-1h-1Z"/>
+<path fill="#ffbf2e" d="M22 24h4v1h2v1h-7v-1h1Z"/>
+<path fill="#142340" d="M2 18h2v-6h1V9h2V6h2V4h3V2h4V1h11v1h4v2h3v2h2v3h2v4h1v5h2v10h-2v1h-3V14h-1v-3h-2V8h-2V6h-4V5H16v1h-3v2h-3v3H8v7h3v11H9v2H4v-1H2v-2H1v-9h1Z"/>
+<path fill="#436bfc" d="M5 18v-5h1V9h2V7h2V5h3V3h4V2h10v1h4v2h2v2h2v2h2v4h1v5h-1v-4h-1v-3h-2V9h-2V7h-2V6h-3V4H16v1h-3v2h-2v1H9v3H8v3H7v4zM3 20h6v9H4v-1H3zm34-1h3v8h-3z"/>
+<path fill="#86acff" d="M3 20h2v7H3zM6 19h3v1H6zM16 3h8v1h-8zM38 20h1v5h-1z"/>
+<path fill="#1c44cb" d="M7 21h2v8H7zM37 22h1v5h-1z"/>
+<path fill="#172441" d="M5 42h2v-2h3v-1h5v1h2v2h2v6H5v-1H3v-3h2Z"/>
+<path fill="#ffb725" d="M5 45h2v-2h3v-2h4v1h2v2h1v2H5Z"/>
+</g>
+<path fill="#182748" d="M240 128h122v6h-3v16h-4v17h-4v17h-4v12h-5v5H192v-13h32v-15h4v-17h4v-17h4v-8h4Z"/>
+<path fill="#637de8" d="M241 133h116v2h-3v15h-4v17h-4v17h-4v4H229v-15h4v-17h4v-17h4Z"/>
+<path fill="#92afff" d="M241 133h116v2h-5v4H237v-2h4zM237 139h5v17h-5v17h-4v15h-4v-15h4v-17h4Z"/>
+<path fill="#374fa7" d="M262 181h80v7h-80Z"/><path fill="#b1c7ff" d="M197 193h145v3H197Z"/>
+<path fill="none" stroke="white" stroke-width="4" d="m280 152 9 8-11 8m14 0h13"/>
+</svg>
+</template>
+<script>
+'use strict';
+const bank=[{"id": 0, "exam": 1, "t": "4지선다", "q": "파일 이름 패턴 ^log*.txt^에서 ^*^가 나타내는 범위는?", "src": "s24", "star": true, "group": "5장", "o": ["문자 0개 이상", "문자 1개만", "숫자 1개만", "문자 1개 이상"], "e": "빈 문자열도 가능하므로 log.txt와 log12.txt가 모두 맞는다."},
+{"id": 1, "exam": 1, "t": "4지선다", "q": "^a?.txt^와 일치하는 파일은?", "src": "s25", "star": true, "group": "5장", "o": ["a1.txt", "a.txt", "a10.txt", "abcd.txt"], "e": "물음표 자리에 정확히 한 글자가 있어야 한다."},
+{"id": 2, "exam": 1, "t": "4지선다", "q": "^X=linux^를 실행했다. ^echo '$X' \"$X\"^의 출력은?", "src": "s28", "star": true, "group": "5장", "o": ["^$X linux^", "^linux linux^", "^$X $X^", "^linux $X^"], "e": "작은따옴표 안의 달러 기호는 문자 그대로 남고 큰따옴표 안에서는 변수 값이 들어간다."},
+{"id": 3, "exam": 1, "t": "4지선다", "q": "^ls | wc -l^에서 세로줄이 하는 일은?", "src": "s27", "star": true, "group": "5장", "o": ["ls의 표준 출력을 wc의 표준 입력으로 연결", "두 결과를 각각 파일에 저장", "ls가 실패할 때만 wc 실행", "두 명령의 실행 순서만 지정"], "e": "파이프는 앞 명령의 출력 데이터를 뒤 명령에 넘긴다. 단순 순차 실행 기호는 ^;^이다."},
+{"id": 4, "exam": 1, "t": "4지선다", "q": "^echo A > m^, ^echo B >> m^, ^echo C > m^을 순서대로 실행했다. m에 남는 내용은?", "src": "s34–39", "star": true, "group": "5장", "o": ["C 한 줄", "A와 B 두 줄", "B와 C 두 줄", "A, B, C 세 줄"], "e": "두 번째 명령까지는 A와 B가 남지만 마지막 덮어쓰기가 기존 내용을 비운다."},
+{"id": 5, "exam": 1, "t": "4지선다", "q": "현재 셸의 일반 변수를 새로 실행할 bash에도 전달할 때 쓰는 명령은?", "src": "s51–58", "star": false, "group": "5장", "o": ["^export^", "^unset^", "^history^", "^unalias^"], "e": "export로 환경 변수로 지정한 값은 이후 실행하는 자식 프로세스에 전달된다."},
+{"id": 6, "exam": 1, "t": "4지선다", "q": "^mina:x:1200:300:Min:/home/mina:/bin/bash^에서 기본 그룹의 번호는?", "src": "u7–14", "star": false, "group": "9장", "o": ["300", "1200", "x", "Min"], "e": "세 번째 필드는 UID, 네 번째 필드는 기본 GID다."},
+{"id": 7, "exam": 1, "t": "4지선다", "q": "사용자 암호의 해시와 사용 기한을 분리해 관리하는 파일은?", "src": "u15–19", "star": false, "group": "9장", "o": ["^/etc/shadow^", "^/etc/passwd^", "^/etc/group^", "^/etc/skel^"], "e": "shadow에는 암호 검증 정보와 에이징 정보가 있다. passwd의 두 번째 칸은 보통 x다."},
+{"id": 8, "exam": 1, "t": "4지선다", "q": "계정을 만들 때 새 홈 디렉터리에 복사할 기본 파일의 원본 위치는?", "src": "u38", "star": false, "group": "9장", "o": ["^/etc/skel^", "^/etc/default/useradd^", "^/etc/shells^", "^/etc/login.defs^"], "e": "skel은 초기 파일의 틀이다. useradd 설정값과 홈에 복사하는 실제 파일을 구별한다."},
+{"id": 9, "exam": 1, "t": "4지선다", "q": "서로 다른 입력 ^x₃ ≠ x₄^에서 ^H(x₃) = H(x₄)^가 나왔다. 이 현상은?", "src": "h", "star": true, "group": "판서", "o": ["해시 충돌", "해시 복호화", "입력 길이 일치", "원상 복구"], "e": "서로 다른 입력이 같은 출력을 낼 때가 충돌이다. 충돌 저항성은 그런 한 쌍을 찾기가 어렵다는 뜻이다."},
+{"id": 10, "exam": 1, "t": "4지선다", "q": "미확인 스크립트 실행 뒤 다른 악성 프로그램이 외부에서 추가로 내려왔다. 추가 파일을 받아 오는 기능에 해당하는 유형은?", "src": "m1–2", "star": true, "group": "추가 PDF", "o": ["다운로더", "랜섬웨어", "루트킷", "정보 탈취형"], "e": "다운로더는 추가 파일을 가져오는 기능, 정보 탈취형은 내부 정보의 외부 유출에 초점을 둔다."},
+{"id": 11, "exam": 1, "t": "4지선다", "q": "위에서 처음 일치한 규칙만 적용한다. 1번은 모든 부서의 웹 접속을 허용하고 2번은 연구부의 같은 웹 접속을 거부한다. 이상규칙 분류는?", "src": "f1", "star": true, "group": "추가 PDF", "o": ["Shadowing", "Redundancy", "Generalization", "Correlation"], "e": "2번의 범위가 1번에 완전히 포함되고 동작은 반대다. 연구부도 1번에서 이미 처리된다."},
+{"id": 12, "exam": 1, "t": "4지선다", "q": "조직에서 ‘인사 담당자’라는 직무에 권한을 묶고 전보 시 사용자의 직무 연결만 바꾼다. 어떤 방식인가?", "src": "a2–6", "star": false, "group": "추가 PDF", "o": ["RBAC", "MAC", "DAC", "Biba 모델"], "e": "사용자와 권한 사이를 역할로 연결한다. 직무 변경이 잦을 때 권한 관리를 단순화한다."},
+{"id": 13, "exam": 1, "t": "4지선다", "q": "인가된 학생이 수강 신청 시간에 서비스를 이용할 수 없다. 가장 직접적으로 침해된 요소는?", "src": "l7–9", "star": false, "group": "15장", "o": ["가용성", "기밀성", "무결성", "부인 방지"], "e": "필요한 시점에 서비스에 접근해 이용할 수 있어야 가용성이 유지된다."},
+{"id": 14, "exam": 1, "t": "4지선다", "q": "판서에서 스위치로부터 갈라진 두 영역 중 웹 서버와 메일 서버가 함께 그려진 곳은?", "src": "n", "star": true, "group": "판서", "net": true, "o": ["DMZ", "내부망", "인터넷 사용자 영역", "게이트웨이 내부"], "e": "판서에서 WAF, 웹 서버, DB, 메일은 DMZ에 있다. PC들은 내부망에 그려졌다."},
+{"id": 15, "exam": 1, "t": "4지선다", "q": "강의의 MITRE 회복력 네 단계를 순서대로 나열한 것은?", "src": "r22", "star": true, "group": "추가 PDF", "o": ["예측 → 지속 → 회복 → 진화", "예측 → 회복 → 지속 → 진화", "지속 → 예측 → 진화 → 회복", "회복 → 진화 → 예측 → 지속"], "e": "위협을 예상하고 핵심 기능을 유지한 뒤 복구하며, 경험을 반영해 개선한다."},
+{"id": 16, "exam": 1, "t": "명령어", "q": "^date^의 출력을 기존 ^study.log^ 끝에 추가하시오.", "src": "s39", "star": true, "group": "5장", "a": ["date >> study.log", "date 1>> study.log"], "e": "^>>^는 기존 내용을 보존한다. 표준 출력의 번호 1은 생략할 수 있다."},
+{"id": 17, "exam": 1, "t": "명령어", "q": "^ls data^의 정상 출력은 ^out^에, 오류는 ^err^에 각각 덮어쓰시오.", "src": "s42–43", "star": true, "group": "5장", "a": ["ls data > out 2> err", "ls data 1> out 2> err", "ls data 2> err > out", "ls data 2> err 1> out"], "e": "두 파일을 따로 지정한다. ^2>^에서 2와 >를 붙인다."},
+{"id": 18, "exam": 1, "t": "명령어", "q": "^mina^ 계정의 패스워드 에이징 설정을 chage로 조회하시오.", "src": "u47", "star": false, "group": "9장", "a": ["chage -l mina", "chage --list mina"], "e": "^-l^은 목록을 뜻하는 소문자 L이다."},
+{"id": 19, "exam": 1, "t": "명령어", "q": "journal에서 가장 최근 기록 5개를 출력하시오.", "src": "l35", "star": false, "group": "15장", "a": ["journalctl -n 5", "journalctl -n5", "journalctl --lines=5"], "e": "^-n^ 뒤에는 출력할 최근 기록의 개수가 온다."},
+{"id": 20, "exam": 1, "t": "서술형", "q": "출력 리다이렉션 ^>^와 ^>>^의 차이를 파일이 있을 때와 없을 때로 나누어 서술하시오.", "src": "s34–39", "star": true, "group": "5장", "a": ["둘 다 표준 출력을 파일로 보낸다. 기존 파일이 있으면 >는 내용을 비우고 새로 쓰며, >>는 기존 내용을 유지하고 끝에 추가한다. 파일이 없으면 둘 다 새로 만든다."], "e": "표준 출력 / 덮어쓰기 / 끝에 추가 / 없으면 둘 다 생성"},
+{"id": 21, "exam": 1, "t": "서술형", "q": "^H(x) = y^일 때 판서에서 다룬 암호학적 해시의 특징 세 가지를 설명하시오.", "src": "h", "star": true, "group": "판서", "a": ["① 같은 해시 함수의 출력 길이는 입력 길이에 관계없이 일정하다. ② 서로 다른 입력에서 같은 해시값이 나오는 쌍을 찾기 어렵다. ③ 출력 y로부터 그에 대응하는 입력 x를 역으로 찾기 어렵다."], "e": "고정 길이 / 충돌 저항성 / 일방향성 / 충돌 자체는 가능"},
+{"id": 22, "exam": 1, "t": "서술형", "q": "사이버 회복력의 정의를 한 문장으로 쓰시오.", "src": "r23", "star": true, "group": "추가 PDF", "a": ["부정적 사이버 이벤트에도 불구하고 의도한 결과를 지속적으로 제공할 수 있는 능력이다."], "e": "부정적 사이버 이벤트 / 의도한 결과 / 지속적 제공"},
+{"id": 23, "exam": 1, "t": "서술형", "q": "Shadowing anomaly의 발생 조건과 현상, 해결 방법을 쓰시오.", "src": "f1", "star": true, "group": "추가 PDF", "a": ["상단부터 최초 일치 규칙을 적용할 때 뒤 규칙의 조건이 앞 규칙의 부분집합이고 두 동작이 다르면 발생한다. 뒤 규칙은 절대 적용되지 않는다. 필요한 예외라면 앞에 배치하고 불필요하면 제거한다."], "e": "뒤가 앞에 포함 / 동작 다름 / 뒤 규칙 적용 불가 / 순서 변경 또는 제거"},
+{"id": 24, "exam": 1, "t": "서술형", "q": "셸 스크립트를 이용한 악성코드를 정의하고 피해 유형 두 가지와 방어 방법 두 가지를 쓰시오.", "src": "m1–3", "star": true, "group": "추가 PDF", "a": ["셸의 명령 자동 실행 기능을 악용해 시스템에 피해를 주거나 정보를 빼내는 악성 프로그램이다. 예로 정보 탈취형과 랜섬웨어가 있다. 실행 전 출처와 내용을 검증하고 파일 접근 권한을 최소화한다."], "e": "자동 실행 악용과 피해 / 유형 2개 / 방어 2개 / 보안 솔루션과 로그 감시도 인정"},
+{"id": 25, "exam": 2, "t": "4지선다", "q": "^ls test[1-3]?.txt^의 패턴과 일치하는 것은?", "src": "s25", "star": true, "group": "5장", "o": ["test2a.txt", "test3.txt", "test41.txt", "test10a.txt"], "e": "대괄호가 1·2·3 중 한 글자, 물음표가 바로 다음 한 글자를 맡는다."},
+{"id": 26, "exam": 2, "t": "4지선다", "q": "^/home/mina^에서 ^/var/log^로 이동한 직후 ^cd -^를 실행했다. 어디로 가는가?", "src": "s26", "star": true, "group": "5장", "o": ["^/home/mina^", "^/var^", "^/^", "^/var/log^"], "e": "직전 작업 디렉터리로 돌아간다. 상위 디렉터리는 ^cd ..^이다."},
+{"id": 27, "exam": 2, "t": "4지선다", "q": "^echo \\$HOME^의 출력은?", "src": "s29–30", "star": true, "group": "5장", "o": ["^$HOME^", "현재 사용자의 홈 경로", "HOME만 출력", "백슬래시와 홈 경로"], "e": "역슬래시가 뒤의 달러 기호를 일반 문자로 처리하게 한다."},
+{"id": 28, "exam": 2, "t": "4지선다", "q": "^ls missing > out^에서 missing이 없다. 기본 터미널에서 오류 메시지는 어디로 가는가?", "src": "s40–42", "star": true, "group": "5장", "o": ["원래 표준 오류인 화면", "out 파일", "missing 파일", "표준 입력"], "e": "^>^는 1번만 바꾼다. 오류가 나더라도 out은 만들어지거나 비워질 수 있다."},
+{"id": 29, "exam": 2, "t": "4지선다", "q": "인자 없이 실행할 때 환경 변수만 나열하는 명령은?", "src": "s53–54", "star": false, "group": "5장", "o": ["^env^", "^set^", "^export -n X^", "^echo^"], "e": "set의 출력에는 일반 셸 변수도 포함된다."},
+{"id": 30, "exam": 2, "t": "4지선다", "q": "히스토리 확장이 켜진 대화형 Bash에서 ^!42^는 무엇을 의미하는가?", "src": "s68–70", "star": false, "group": "5장", "o": ["이력 42번의 명령 실행", "최근 42개 명령 출력", "직전 명령 42회 반복", "이력 42번 삭제"], "e": "^!!^는 직전 명령, ^!문자열^은 그 문자열로 시작하는 가장 최근 명령을 가리킨다."},
+{"id": 31, "exam": 2, "t": "4지선다", "q": "암호 만료 며칠 전부터 경고할지 나타내는 필드는?", "src": "u18–19", "star": false, "group": "9장", "o": ["WARNING", "INACTIVE", "EXPIRE", "MIN"], "e": "WARNING은 만료 전 경고, INACTIVE는 암호 만료 후 계정 비활성까지의 유예 기간이다."},
+{"id": 32, "exam": 2, "t": "4지선다", "q": "계정 생성 시 기본 그룹과 보조 그룹을 지정하는 옵션을 순서대로 고르면?", "src": "u39", "star": false, "group": "9장", "o": ["^-g^와 ^-G^", "^-G^와 ^-g^", "^-u^와 ^-g^", "^-d^와 ^-s^"], "e": "소문자 g는 기본 그룹, 대문자 G는 추가로 속할 그룹 목록이다."},
+{"id": 33, "exam": 2, "t": "4지선다", "q": "현재 로그인 사용자와 그들이 실행 중인 작업을 함께 확인하는 명령은?", "src": "u76–81", "star": false, "group": "9장", "o": ["^w^", "^last^", "^whoami^", "^groups^"], "e": "w는 현재 작업도 보여 준다. last는 과거 로그인·로그아웃 이력을 확인할 때 쓴다."},
+{"id": 34, "exam": 2, "t": "4지선다", "q": "같은 해시 함수에 1바이트 파일과 1GB 파일을 입력했다. 반드시 같은 것은?", "src": "h", "star": true, "group": "판서", "o": ["두 해시값의 비트 수", "두 해시값 자체", "두 입력의 처리 시간", "두 파일의 내용"], "e": "고정 길이는 출력 크기에 관한 성질이다. 값이 같다는 의미는 아니다."},
+{"id": 35, "exam": 2, "t": "4지선다", "q": "자료가 암호화되고 복구 대가로 금전을 요구받았다. 자료의 분류에 따르면?", "src": "m2", "star": true, "group": "추가 PDF", "o": ["랜섬웨어", "백도어", "루트킷", "다운로더"], "e": "파일 사용을 막고 복구 대가를 요구한다는 단서가 핵심이다."},
+{"id": 36, "exam": 2, "t": "4지선다", "q": "최초 일치 방식에서 1번은 전체의 메일 접속을 허용하고 2번도 그중 영업부의 메일 접속을 허용한다. 분류와 조치는?", "src": "f1", "star": true, "group": "추가 PDF", "o": ["Redundancy, 불필요한 2번 제거", "Shadowing, 두 동작을 같게 변경", "Correlation, 먼저 규칙을 통합", "Generalization, 전체 규칙을 위로 이동"], "e": "뒤 규칙은 범위가 좁고 동작이 같다. 제거해도 결과가 같으며 규칙 표 크기를 줄일 수 있다."},
+{"id": 37, "exam": 2, "t": "4지선다", "q": "각 문서의 보안 레이블과 사용자의 인가 등급을 시스템 정책으로 대조한다. 적용한 접근통제 방식은?", "src": "a4–6", "star": false, "group": "추가 PDF", "o": ["MAC", "DAC", "RBAC", "그룹별 별칭"], "e": "강제적 접근통제에서는 중앙 정책을 따르며 소유자가 임의로 등급을 변경할 수 없다."},
+{"id": 38, "exam": 2, "t": "4지선다", "q": "rsyslog 필터 ^kern.crit^의 해석으로 옳은 것은?", "src": "l23–30", "star": false, "group": "15장", "o": ["커널 메시지 중 crit와 그보다 심각한 메시지", "모든 기능에서 crit 등급만", "커널 메시지 중 debug만", "커널 메시지 중 crit보다 덜 심각한 것만"], "e": "점 앞은 기능명, 뒤는 우선순위다. 기본 표기에서는 지정한 심각도 이상을 포함한다."},
+{"id": 39, "exam": 2, "t": "4지선다", "q": "PAM에서 계정 유효 기간 등 접근 허용 여부를 확인하는 인터페이스는?", "src": "l71–74", "star": false, "group": "15장", "o": ["account", "auth", "password", "session"], "e": "auth는 본인 확인, account는 계정 이용 조건, password는 암호 변경, session은 세션 관리를 담당한다."},
+{"id": 40, "exam": 2, "t": "4지선다", "q": "회복력 PDF의 CRR에 대한 설명으로 옳은 것은?", "src": "r33–35", "star": false, "group": "추가 PDF", "o": ["조직의 회복력을 10개 도메인별로 자체 평가한다.", "암호 길이를 10단계로 측정한다.", "방화벽 규칙의 순서를 자동 수정한다.", "해시 충돌 여부만 검사한다."], "e": "CRR은 Cyber Resilience Review다. CERT-RMM에 기반해 조직의 관행을 평가하고 개선할 부분을 찾는다."},
+{"id": 41, "exam": 2, "t": "명령어", "q": "^ls^와 대괄호를 써서 ^lab1.txt^, ^lab2.txt^, ^lab3.txt^에만 맞는 패턴을 포함한 명령을 쓰시오.", "src": "s25", "star": true, "group": "5장", "a": ["ls lab[1-3].txt", "ls lab[123].txt"], "e": "^[1-3]^은 지정한 범위에서 정확히 한 자리만 차지한다."},
+{"id": 42, "exam": 2, "t": "명령어", "q": "^COURSE^를 값이 ^linux^인 환경 변수로 한 번에 설정하시오.", "src": "s56–58", "star": false, "group": "5장", "a": ["export COURSE=linux", "export COURSE=\"linux\"", "export COURSE='linux'"], "e": "대입 연산자 양옆에 공백을 넣지 않는다."},
+{"id": 43, "exam": 2, "t": "명령어", "q": "groupadd로 GID가 ^3100^인 그룹 ^lab^을 생성하는 명령을 쓰시오.", "src": "u56–57", "star": false, "group": "9장", "a": ["groupadd -g 3100 lab", "groupadd --gid 3100 lab"], "e": "그룹 번호는 소문자 g로 지정한다. 해당 번호는 비어 있다고 가정한다."},
+{"id": 44, "exam": 2, "t": "명령어", "q": "journalctl로 현재 부팅 이후의 기록만 조회하시오.", "src": "l39", "star": false, "group": "15장", "a": ["journalctl -b", "journalctl --boot", "journalctl -b 0"], "e": "^-b^에 별도 번호를 주지 않으면 현재 부팅의 기록을 조회한다."},
+{"id": 45, "exam": 2, "t": "서술형", "q": "일반적인 회복력(Resilience)을 사건 전·중·후가 드러나게 정의하시오.", "src": "r22", "star": true, "group": "추가 PDF", "a": ["불리한 사건을 미리 준비하고 계획하며, 충격을 흡수하고 피해에서 회복한 뒤 경험을 바탕으로 더 잘 적응하는 능력이다."], "e": "준비와 계획 / 충격 흡수 / 회복 / 더 나은 적응"},
+{"id": 46, "exam": 2, "t": "서술형", "q": "^pwd ; ls^와 ^pwd | wc -l^을 예로 들어 두 연결 기호의 차이를 설명하시오.", "src": "s27", "star": true, "group": "5장", "a": ["세미콜론은 pwd와 ls를 차례로 실행한다. 파이프는 pwd의 표준 출력을 wc의 표준 입력으로 연결해 출력의 줄 수를 센다."], "e": "순차 실행 / 표준 출력과 표준 입력 연결 / 줄 수 계산"},
+{"id": 47, "exam": 2, "t": "서술형", "q": "1번은 전 부서의 인쇄 서버 접속을 거부하고 2번은 총무부의 같은 접속을 허용한다. 최초 일치 방식에서 분류·심각도와 총무부의 실제 결과, 예외를 살릴 방법을 쓰시오.", "src": "f1", "star": true, "group": "추가 PDF", "a": ["Shadowing anomaly이며 Critical Error로 분류한다. 총무부도 1번에 먼저 일치하므로 거부된다. 총무부 허용 규칙을 전체 거부 규칙보다 위에 둔다."], "e": "Shadowing / Critical Error / 선행 규칙으로 거부 / 예외 우선 배치"},
+{"id": 48, "exam": 2, "t": "서술형", "q": "판서에서 인터넷과 내부망 분기점 사이의 네 장비를 순서대로 쓰고, 방화벽과 IDS의 역할을 구분하시오.", "src": "n", "star": true, "group": "판서", "a": ["인터넷에서 G/W(게이트웨이), F/W(방화벽), IDS(침입 탐지 시스템), S/W(스위치) 순이다. 방화벽은 정책에 따라 통신을 허용·차단하며 IDS는 의심스러운 활동을 탐지하고 알린다."], "e": "G/W → F/W → IDS → S/W / 정책에 따른 통제 / 탐지와 경보"},
+{"id": 49, "exam": 2, "t": "서술형", "q": "추가 자료에서 악성 셸 스크립트에 대비하는 방어 방법 네 가지를 제시하시오.", "src": "m1–3", "star": true, "group": "추가 PDF", "a": ["중요 파일과 스크립트의 권한을 최소화한다. 실행 전 출처와 내용을 검증한다. 안티바이러스 등 보안 솔루션을 사용한다. 로그를 모니터링한다."], "e": "권한 / 검증 / 보안 솔루션 / 로그"},
+{"id": 50, "exam": 3, "t": "4지선다", "q": "셸의 세 가지 주요 기능으로 알맞은 것은?", "src": "s7–12", "star": false, "group": "5장", "o": ["명령 해석·프로그래밍·환경 설정", "계정 생성·패킷 검사·디스크 분할", "메모리 할당·CPU 배정·장치 제어", "압축·복제·백업"], "e": "셸은 사용자와 커널을 연결하고 스크립트와 환경 설정을 지원한다."},
+{"id": 51, "exam": 3, "t": "4지선다", "q": "계정 mina가 존재한다. ^cd ~mina^가 이동하는 곳은?", "src": "s26", "star": true, "group": "5장", "o": ["mina의 홈 디렉터리", "현재 사용자의 직전 디렉터리", "현재 위치 아래의 mina", "루트 디렉터리"], "e": "물결표만 쓰면 자신의 홈, 바로 뒤에 로그인 ID를 붙이면 그 사용자의 홈을 가리킨다."},
+{"id": 52, "exam": 3, "t": "4지선다", "q": "^uname^의 결과가 Linux일 때 ^echo \"OS=$(uname)\"^의 출력은?", "src": "s29", "star": true, "group": "5장", "o": ["^OS=Linux^", "^OS=$(uname)^", "^OS=uname^", "^Linux=OS^"], "e": "명령 치환은 괄호 속 명령의 표준 출력을 넣는다. 강의의 백쿼트로도 같은 동작을 표현할 수 있다."},
+{"id": 53, "exam": 3, "t": "4지선다", "q": "원래 두 출력 모두 터미널로 향한다. ^ls data 2>&1 > result^를 실행하면 오류는 어디로 가는가?", "src": "s44", "star": true, "group": "5장", "o": ["터미널", "result 파일", "표준 입력", "두 곳에 동시 출력"], "e": "왼쪽부터 적용한다. 2번은 먼저 기존 1번인 터미널을 복제하고 이후 1번만 파일로 바뀐다."},
+{"id": 54, "exam": 3, "t": "4지선다", "q": "공백을 포함한 ^ls -l^을 ^ll^로 지정하는 올바른 Bash 구문은?", "src": "s61–66", "star": false, "group": "5장", "o": ["^alias ll='ls -l'^", "^alias ll = 'ls -l'^", "^unalias ll='ls -l'^", "^export ll = ls -l^"], "e": "별칭은 이름과 등호를 붙이고 공백이 있는 명령 전체를 따옴표로 묶는다."},
+{"id": 55, "exam": 3, "t": "4지선다", "q": "Bash 프롬프트 ^[\\u@\\h \\W]^에서 ^\\W^가 의미하는 것은?", "src": "s76–77", "star": false, "group": "5장", "o": ["현재 작업 디렉터리의 마지막 이름", "로그인 사용자 이름", "호스트 이름", "현재 시간"], "e": "대문자 W는 마지막 디렉터리 이름이다. u는 사용자, h는 짧은 호스트 이름이다."},
+{"id": 56, "exam": 3, "t": "4지선다", "q": "^useradd -D^의 기본 설정값을 저장하는 파일은?", "src": "u34–36", "star": false, "group": "9장", "o": ["^/etc/default/useradd^", "^/etc/skel^", "^/etc/group^", "^/etc/profile^"], "e": "-D만 주면 기본값을 확인한다. /etc/login.defs에는 UID 범위 등 계정 관련 정책 기본값도 들어 있다."},
+{"id": 57, "exam": 3, "t": "4지선다", "q": "^usermod -d /home/blue mina^만 실행한 경우 바르게 설명한 것은?", "src": "u43–44", "star": false, "group": "9장", "o": ["계정에 기록된 홈 경로가 바뀐다.", "기존 홈의 파일이 자동으로 전부 이동한다.", "로그인 ID가 blue로 바뀐다.", "기본 그룹이 blue가 된다."], "e": "-d는 경로 설정이다. 기존 홈의 내용 이동은 별도로 처리해야 한다."},
+{"id": 58, "exam": 3, "t": "4지선다", "q": "명령을 실행하는 현재 유효 사용자 이름을 출력하려면?", "src": "u82–84", "star": false, "group": "9장", "o": ["^whoami^", "^who am i^", "^who -b^", "^groups^"], "e": "whoami는 EUID에 대응하는 이름을 출력한다. who am i는 해당 터미널의 로그인 기록을 조회한다."},
+{"id": 59, "exam": 3, "t": "4지선다", "q": "해시 출력 y가 주어졌을 때 ^H(x)=y^인 입력 x를 찾기가 현실적으로 어려운 성질은?", "src": "h", "star": true, "group": "판서", "o": ["일방향성", "출력 길이 고정", "가용성", "대칭성"], "e": "원상 저항성의 뜻이다. 서로 다른 입력 한 쌍을 찾는 문제는 충돌 저항성과 관련된다."},
+{"id": 60, "exam": 3, "t": "4지선다", "q": "‘교내 공지’로 위장한 안내문이 이용자를 속여 출처 불명의 스크립트를 실행하게 유도한다. 이 유도 방식은?", "src": "m1–3", "star": true, "group": "추가 PDF", "o": ["사회공학적 공격(피싱)", "분산 서비스 거부", "랜섬웨어", "해시 충돌"], "e": "신뢰를 악용해 사람의 행동을 유도하는 부분에 주목한다."},
+{"id": 61, "exam": 3, "t": "4지선다", "q": "최초 일치 방식이다. 1번은 연구부의 모든 웹 접속을 거부하고 2번은 전 부서의 도서관 웹 접속을 허용한다. 두 규칙의 관계는?", "src": "f1", "star": true, "group": "추가 PDF", "o": ["Correlation", "Shadowing", "Redundancy", "Generalization"], "e": "연구부의 도서관 접속에서만 겹치고 양쪽 모두 독자적인 범위가 있다. 순서를 바꾸면 교집합의 결과가 달라진다."},
+{"id": 62, "exam": 3, "t": "4지선다", "q": "네트워크 판서에서 웹 서버 바로 앞에 있는 웹 애플리케이션 방화벽의 약어는?", "src": "n", "star": true, "group": "판서", "net": true, "o": ["WAF", "IDS", "G/W", "S/W"], "e": "그림에서 WAF와 웹 서버가 이어진다. S/W는 여기에서 스위치를 뜻한다."},
+{"id": 63, "exam": 3, "t": "4지선다", "q": "firewalld에서 영구 설정만 바꾼 직후의 설명으로 옳은 것은?", "src": "l51–61", "star": false, "group": "15장", "o": ["저장됐지만 현재 실행 설정에는 반영 절차가 필요하다.", "저장과 동시에 항상 런타임도 바뀐다.", "재시작하면 변경 사항이 반드시 사라진다.", "영구 설정은 현재 접속에만 유효하다."], "e": "런타임과 영구 설정은 구분된다. 저장한 영구 설정은 다시 불러오거나 서비스가 재시작될 때 반영된다."},
+{"id": 64, "exam": 3, "t": "4지선다", "q": "SELinux 정책 위반을 기록하되 SELinux가 그 접근을 강제로 막지 않는 모드는?", "src": "l83–87", "star": false, "group": "15장", "o": ["Permissive", "Enforcing", "Disabled", "Required"], "e": "Enforcing은 정책을 강제하고 Permissive는 위반을 기록한다. Disabled는 SELinux가 비활성인 상태다."},
+{"id": 65, "exam": 3, "t": "4지선다", "q": "회복력 평가의 MIL 4와 MIL 5를 순서대로 고르면?", "src": "r38–40", "star": false, "group": "추가 PDF", "o": ["측정됨 → 정의됨", "관리됨 → 측정됨", "정의됨 → 계획됨", "수행됨 → 관리됨"], "e": "강의에서는 0 불완전, 1 수행, 2 계획, 3 관리, 4 측정, 5 정의의 여섯 단계다."},
+{"id": 66, "exam": 3, "t": "명령어", "q": "^ls data^의 정상 출력과 오류를 모두 ^all.log^에 덮어쓰시오. ^2>&1^을 사용하시오.", "src": "s44", "star": true, "group": "5장", "a": ["ls data > all.log 2>&1", "ls data 1> all.log 2>&1"], "e": "1번이 먼저 파일을 향하게 하고 2번이 해당 목적지를 복제하게 한다."},
+{"id": 67, "exam": 3, "t": "명령어", "q": "^pwd^와 ^ls^를 차례로 실행하는 별칭 ^pls^를 만드시오.", "src": "s64", "star": false, "group": "5장", "a": ["alias pls='pwd; ls'", "alias pls=\"pwd; ls\"", "alias pls='pwd;ls'", "alias pls=\"pwd;ls\""], "e": "별칭 값 전체를 따옴표로 묶어 세미콜론도 별칭 안에 저장한다."},
+{"id": 68, "exam": 3, "t": "명령어", "q": "gpasswd를 사용해 기존 계정 ^mina^를 그룹 ^lab^의 멤버로 추가하시오.", "src": "u63", "star": false, "group": "9장", "a": ["gpasswd -a mina lab", "gpasswd --add mina lab"], "e": "^-a 사용자 그룹^ 순서다. 멤버 제외는 ^-d^다."},
+{"id": 69, "exam": 3, "t": "명령어", "q": "journal의 새 기록을 실시간으로 따라가며 출력하시오.", "src": "l37", "star": false, "group": "15장", "a": ["journalctl -f", "journalctl --follow"], "e": "follow의 f를 쓴다. 최근 개수만 제한하는 -n과 구분한다."},
+{"id": 70, "exam": 3, "t": "서술형", "q": "파일 이름 확장에서 ^*^, ^?^, ^[a-c]^의 차이를 설명하고 ^a*.txt^에 ^a.txt^가 포함되는 이유를 쓰시오.", "src": "s24–25", "star": true, "group": "5장", "a": ["*는 0개 이상의 문자, ?는 임의의 한 문자, [a-c]는 a·b·c 중 한 문자다. *가 빈 문자열에도 대응하므로 a.txt도 포함된다."], "e": "0개 이상 / 정확히 한 문자 / 범위 중 한 문자 / 빈 문자열"},
+{"id": 71, "exam": 3, "t": "서술형", "q": "^/etc/passwd^와 ^/etc/shadow^의 역할과 두 파일을 분리한 이유를 쓰시오.", "src": "u7–19", "star": false, "group": "9장", "a": ["passwd는 로그인 ID, UID, 기본 GID, 홈, 셸 등 여러 프로그램이 참조하는 기본 정보다. shadow는 암호 해시와 사용 기한을 저장한다. 민감한 인증 정보의 읽기 권한을 제한하기 위해 분리한다."], "e": "기본 계정 정보 / 암호 해시와 에이징 / 읽기 제한"},
+{"id": 72, "exam": 3, "t": "서술형", "q": "DAC, MAC, RBAC를 접근 권한을 결정하는 기준에 따라 비교하시오.", "src": "a2–6", "star": false, "group": "추가 PDF", "a": ["임의적 접근통제 DAC는 소유자가 사용자·그룹별 권한을 정한다. 강제적 접근통제 MAC는 시스템이 보안 등급과 정책을 적용한다. 역할기반 접근통제 RBAC는 직무에 권한을 부여하고 사용자에게 역할을 배정한다."], "e": "소유자 재량 / 시스템 정책과 등급 / 직무와 역할"},
+{"id": 73, "exam": 3, "t": "서술형", "q": "뒤 규칙이 앞 규칙의 진부분집합일 때 Shadowing과 Redundancy를 구분하고 심각도를 쓰시오.", "src": "f1", "star": true, "group": "추가 PDF", "a": ["동작이 다르면 Shadowing으로 뒤 규칙의 의도와 다른 결정이 내려진다. 심각도는 Critical Error다. 동작까지 같으면 Redundancy로 뒤 규칙이 중복되며 Error다."], "e": "공통으로 뒤 규칙에 도달 못 함 / 다른 동작은 Critical Error / 같은 동작은 Error"},
+{"id": 74, "exam": 3, "t": "서술형", "q": "사이버 회복력의 네 단계를 수강 신청 서비스 장애 사례에 적용하여 설명하시오.", "src": "r22–25", "star": true, "group": "추가 PDF", "a": ["예측 단계에서 접속 폭주를 예상한다. 지속 단계에서 대체 경로로 신청을 계속 받는다. 회복 단계에서 주 서비스를 정상화한다. 진화 단계에서 장애 기록을 반영해 다음 학기의 처리 용량과 절차를 개선한다."], "e": "예측 / 지속 / 회복 / 진화 / 각 단계에 맞는 행동"},
+{"id": 75, "exam": 4, "t": "4지선다", "q": "^data[12].log^가 선택하는 이름을 모두 고른 것은?", "src": "s25", "star": true, "group": "5장", "o": ["data1.log, data2.log", "data12.log", "data.log, data12.log", "data1.log, data12.log"], "e": "대괄호는 나열한 글자 중 정확히 하나와 일치한다. 두 자리 12가 들어갈 수 없다."},
+{"id": 76, "exam": 4, "t": "4지선다", "q": "^X=abc^일 때 ^echo '$X' ; echo \"$X\"^의 결과는?", "src": "s27–29", "star": true, "group": "5장", "o": ["첫 줄 $X, 둘째 줄 abc", "첫 줄 abc, 둘째 줄 $X", "두 줄 모두 abc", "한 줄에 $X abc"], "e": "세미콜론으로 나뉜 두 echo가 따로 실행되므로 두 줄이다. 큰따옴표 쪽에서만 변수가 확장된다."},
+{"id": 77, "exam": 4, "t": "4지선다", "q": "표준 입력·표준 출력·표준 오류의 파일 디스크립터를 순서대로 고르면?", "src": "s32–45", "star": true, "group": "5장", "o": ["0, 1, 2", "1, 2, 0", "2, 1, 0", "0, 2, 1"], "e": "0은 입력, 1은 정상 출력, 2는 오류다. 화면에 같이 표시되어도 1과 2는 별개다."},
+{"id": 78, "exam": 4, "t": "4지선다", "q": "환경 변수 ^TEST^의 값은 현재 셸에 두고 내보내기 속성만 해제하려면?", "src": "s58–59", "star": false, "group": "5장", "o": ["^export -n TEST^", "^unset TEST^", "^export TEST^", "^TEST=^"], "e": "export -n은 내보내기 속성을, unset은 변수 자체를 없앤다."},
+{"id": 79, "exam": 4, "t": "4지선다", "q": "Bash에서 사용자가 자신의 별칭을 적어 둘 파일로 수업 실습에서 사용한 것은?", "src": "s81–85", "star": false, "group": "5장", "o": ["^~/.bashrc^", "^/etc/passwd^", "^/etc/shells^", "^/etc/rsyslog.conf^"], "e": "개인 홈의 .bashrc를 수정했다면 source로 현재 셸에 반영할 수 있다."},
+{"id": 80, "exam": 4, "t": "4지선다", "q": "그룹 이름, 그룹 암호 정보, 그룹 관리자와 멤버 필드를 가지는 파일은?", "src": "u22–27", "star": false, "group": "9장", "o": ["^/etc/gshadow^", "^/etc/group^", "^/etc/shadow^", "^/etc/login.defs^"], "e": "group은 그룹 이름·암호 자리·GID·멤버다. gshadow에는 관리자 필드가 있다."},
+{"id": 81, "exam": 4, "t": "4지선다", "q": "사용자 삭제 명령의 ^-r^ 옵션에 대한 옳은 설명은?", "src": "u48–50", "star": false, "group": "9장", "o": ["계정과 홈 디렉터리 등을 함께 삭제한다.", "다른 경로에 있는 파일까지 반드시 전부 삭제한다.", "계정명만 바꾼다.", "삭제 전에 UID만 바꾼다."], "e": "userdel -r을 써도 홈 밖의 소유 파일은 남을 수 있다."},
+{"id": 82, "exam": 4, "t": "4지선다", "q": "그룹은 그대로 두고 그룹 이름만 수정하는 명령과 옵션은?", "src": "u59–60", "star": false, "group": "9장", "o": ["^groupmod -n^", "^groupmod -g^", "^usermod -l^", "^groupadd -g^"], "e": "groupmod에서 -n은 새 그룹명, -g는 GID다."},
+{"id": 83, "exam": 4, "t": "4지선다", "q": "암호 검증 정보를 보호해야 하는 이유로 가장 알맞은 것은?", "src": "k", "star": true, "group": "9장", "o": ["약한 암호는 검증 정보 노출 시 추측 위험이 커진다.", "해시 함수에는 누구나 쓸 수 있는 복호화 키가 있다.", "해시 길이가 곧 원래 암호 길이다.", "모든 해시값은 같은 입력을 뜻한다."], "e": "일방향성만으로 약한 암호의 위험까지 사라지지는 않는다. 검증 정보 접근을 제한하고 길고 고유한 암호를 사용한다."},
+{"id": 84, "exam": 4, "t": "4지선다", "q": "추가 자료의 유형과 특징을 잘못 연결한 것은?", "src": "m1–3", "star": true, "group": "추가 PDF", "o": ["루트킷 — 복구 대가로 금전을 요구", "백도어 — 비인가 접근 통로", "DDoS — 다수 시스템을 통한 서비스 방해", "정보 탈취 — 민감한 정보의 유출"], "e": "활동 은폐는 루트킷, 자료 복구를 조건으로 한 금전 요구는 랜섬웨어의 단서다."},
+{"id": 85, "exam": 4, "t": "4지선다", "q": "최초 일치 방식이다. 1번은 연구부의 웹 접속을 거부하고 2번은 전 부서의 웹 접속을 허용한다. 현재 분류와 순서를 바꾼 뒤의 분류는?", "src": "f1", "star": true, "group": "추가 PDF", "o": ["Generalization → Shadowing", "Shadowing → Redundancy", "Correlation → Generalization", "Redundancy → Correlation"], "e": "처음에는 좁은 예외가 앞에 있어 적용된다. 전체 허용이 위로 가면 연구부 거부 규칙은 도달할 수 없다."},
+{"id": 86, "exam": 4, "t": "4지선다", "q": "접근통제 모델과 주된 보호 목표의 짝이 옳은 것은?", "src": "a6", "star": false, "group": "추가 PDF", "o": ["Bell-LaPadula — 기밀성, Biba — 무결성", "Bell-LaPadula — 무결성, Biba — 기밀성", "Bell-LaPadula — 가용성, Biba — 기밀성", "둘 다 가용성"], "e": "접근통제 자료는 MAC 관련 모델로 BLP의 기밀성과 Biba의 무결성을 대조한다."},
+{"id": 87, "exam": 4, "t": "4지선다", "q": "Rocky Linux 강의에서 설명한 로그 디렉터리와 rsyslog 기본 설정 파일은?", "src": "l14–23", "star": false, "group": "15장", "o": ["^/var/log^와 ^/etc/rsyslog.conf^", "^/etc/log^와 ^/var/rsyslog.conf^", "^/var/log^와 ^/etc/pam.d^", "^/etc/skel^과 ^/etc/profile^"], "e": "로그 파일을 모아 두는 위치와 어떤 메시지를 어디에 보낼지 정하는 설정 파일을 구분한다."},
+{"id": 88, "exam": 4, "t": "4지선다", "q": "PAM에서 실패 시 뒤 모듈 처리를 기다리지 않고 즉시 실패를 반환하는 제어 플래그는?", "src": "l75", "star": false, "group": "15장", "o": ["requisite", "required", "optional", "include"], "e": "requisite는 즉시 실패를 알린다. required는 실패해도 보통 뒤 모듈을 더 처리한다."},
+{"id": 89, "exam": 4, "t": "4지선다", "q": "판서를 옮긴 그림에서 동일하게 내부망으로 묶인 것은?", "src": "n", "star": true, "group": "판서", "net": true, "o": ["PC1과 PC4", "메일과 PC2", "웹 서버와 PC3", "DB와 PC4"], "e": "판서의 내부망에는 PC1~4와 F/S가 있다. DB는 이 판서에서 DMZ에 표시됐다."},
+{"id": 90, "exam": 4, "t": "4지선다", "q": "강의의 러시아·우크라이나 사례에서 대체 통신망과 클라우드를 활용한 목적과 가장 가까운 것은?", "src": "r20–25", "star": true, "group": "추가 PDF", "o": ["충격 속에서도 국가의 핵심 기능을 지속", "모든 사이버 사건 발생 가능성을 제거", "사용자마다 보안 레이블을 재부여", "전산 기록의 보존 기간만 연장"], "e": "대체 인프라로 의도한 서비스를 지속하는 것이 회복력의 사례다."},
+{"id": 91, "exam": 4, "t": "명령어", "q": "^wc -l^이 ^names.txt^를 표준 입력으로 읽도록 입력 리다이렉션을 써서 명령을 완성하시오.", "src": "s45", "star": true, "group": "5장", "a": ["wc -l \u003c names.txt", "wc -l 0\u003c names.txt"], "e": "^\u003c^가 표준 입력을 파일에 연결한다. 파일명을 단순 인수로 주는 문제와 다르다."},
+{"id": 92, "exam": 4, "t": "명령어", "q": "수정한 홈의 ^.bashrc^를 재로그인 없이 현재 Bash에 적용하시오.", "src": "s85", "star": false, "group": "5장", "a": ["source ~/.bashrc", ". ~/.bashrc", "source \"$HOME/.bashrc\"", ". \"$HOME/.bashrc\"", "source $HOME/.bashrc", ". $HOME/.bashrc"], "e": "source 또는 점 명령은 현재 셸에서 파일의 명령을 읽어 실행한다."},
+{"id": 93, "exam": 4, "t": "명령어", "q": "chown으로 ^note.txt^의 소유자를 ^mina^, 소유 그룹을 ^lab^으로 한 번에 변경하시오.", "src": "u98", "star": false, "group": "9장", "a": ["chown mina:lab note.txt"], "e": "소유자와 그룹 사이를 콜론으로 연결한다. 마지막 인수는 대상 파일이다."},
+{"id": 94, "exam": 4, "t": "명령어", "q": "firewall-cmd로 기본 영역의 런타임 허용 서비스 목록을 조회하시오.", "src": "l57", "star": false, "group": "15장", "a": ["firewall-cmd --list-services"], "e": "서비스 목록 조회 옵션은 복수형 services다. 영구 설정 조회 옵션은 붙이지 않는다."},
+{"id": 95, "exam": 4, "t": "서술형", "q": "^echo A > t^, ^echo B >> t^, ^echo C >> t^, ^echo D > t^를 순서대로 실행했다. 세 번째와 네 번째 명령 직후 파일 내용과 이유를 각각 설명하시오.", "src": "s34–44", "star": true, "group": "5장", "a": ["세 번째 직후에는 A, B, C가 한 줄씩 있다. >>가 기존 내용 끝에 추가하기 때문이다. 네 번째 직후에는 >가 기존 내용을 지우고 덮어써 D 한 줄만 남는다."], "e": "A·B·C 세 줄 / 추가 / D 한 줄 / 덮어쓰기"},
+{"id": 96, "exam": 4, "t": "서술형", "q": "판서의 ‘모든 y의 크기가 같다’와 ‘서로 다른 입력의 y 값은 다르다’를 구별하시오. 동그라미 친 ^y₃ = y₄^의 의미도 쓰시오.", "src": "h", "star": true, "group": "판서", "a": ["같은 해시 함수라면 출력 길이는 일정하다. 서로 다른 입력에서 같은 값을 내는 쌍을 찾기는 어렵지만 불가능한 것은 아니다. x₃와 x₄가 다르면서 y₃와 y₄가 같으면 충돌이다."], "e": "출력 길이와 값 구분 / 충돌 저항성 / 서로 다른 입력과 같은 출력"},
+{"id": 97, "exam": 4, "t": "서술형", "q": "악성 셸 스크립트 자료의 일곱 유형을 쓰고 백도어와 다운로더의 주된 목적을 구분하시오.", "src": "m1–3", "star": true, "group": "추가 PDF", "a": ["백도어, 다운로더, 정보 탈취, 랜섬웨어, DDoS, 루트킷, 사회공학적 공격(피싱)이다. 백도어는 비인가 접근 통로 확보, 다운로더는 추가 악성 파일을 가져오는 것이 주목적이다."], "e": "일곱 유형 / 비인가 접근 통로 / 추가 파일 유입"},
+{"id": 98, "exam": 4, "t": "서술형", "q": "정보 보안의 3요소를 쓰고 성적 관리 시스템을 예로 각각 설명하시오.", "src": "l7–9", "star": false, "group": "15장", "a": ["기밀성은 인가된 사람만 성적을 보게 하는 것이다. 무결성은 성적이 무단으로 변경되지 않게 하는 것이다. 가용성은 정당한 사용자가 필요할 때 성적을 조회할 수 있게 하는 것이다."], "e": "기밀성은 공개 범위 / 무결성은 무단 변경 방지 / 가용성은 필요할 때 이용"},
+{"id": 99, "exam": 4, "t": "서술형", "q": "최초 일치 방식에서 ‘뒤 규칙 전체가 가려지는 경우’와 ‘두 규칙 일부만 겹쳐 순서에 따라 결과가 바뀌는 경우’를 비교하시오. 두 규칙의 동작은 다르다.", "src": "f1", "star": true, "group": "추가 PDF", "a": ["앞 규칙이 뒤 규칙의 조건을 모두 포함하면 Shadowing이다. 뒤 규칙은 적용되지 않는다. 일부만 겹치고 서로가 서로를 완전히 포함하지 않으면 Correlation이다. 교집합에서만 앞선 규칙에 따라 결과가 바뀐다."], "e": "전체 포함과 Shadowing / 부분 교차와 Correlation / 교집합의 결과"}];
+const cards=[{"id": 0, "q": "해시 3가지 특징을 판서 순서대로 쓰면?", "a": "① 고정 길이  ② 충돌 저항성  ③ 일방향성(원상 저항성)", "e": "길이는 일정, 충돌 쌍은 찾기 어렵고, 거꾸로 입력을 찾기도 어렵다.", "net": false, "src": "h", "star": true, "group": "판서"},
+{"id": 1, "q": "모든 y의 크기가 같으면 실제 값도 같을까?", "a": "길이만 같다. 같은 고정 길이 해시 함수는 입력 길이에 관계없이 일정한 비트 수를 출력한다.", "e": "출력이 256비트라면 입력이 한 글자여도 한 권이어도 256비트다.", "net": false, "src": "h", "star": true, "group": "판서"},
+{"id": 2, "q": "^x₃ ≠ x₄^인데 ^y₃ = y₄^라면?", "a": "해시 충돌이다. 충돌 저항성은 그런 두 입력을 찾기가 계산상 어렵다는 뜻이다.", "e": "출력 종류는 유한하므로 ‘충돌이 절대 없다’고 쓰면 틀린다.", "net": false, "src": "h", "star": true, "group": "판서"},
+{"id": 3, "q": "판서에서 ^y → x^에 X표를 한 이유는?", "a": "일방향성 때문이다. 주어진 출력 y로부터 그 값을 만드는 입력 x를 역으로 찾기 어렵다.", "e": "암호화처럼 복호화 키로 원문을 되찾는 구조가 아니다.", "net": false, "src": "h", "star": true, "group": "판서"},
+{"id": 4, "q": "^>^와 ^>>^의 차이를 한 문장으로 쓰면?", "a": "둘 다 표준 출력을 파일로 보낸다. >는 기존 내용을 지우고 덮어쓰며 >>는 끝에 이어 쓴다. 없으면 둘 다 만든다.", "e": "^date > log^는 새로 쓰기, ^date >> log^는 이력 누적이다.", "net": false, "src": "s34–39", "star": true, "group": "5장"},
+{"id": 5, "q": "^*^와 ^?^가 일치시키는 글자 수는?", "a": "^*^는 0개 이상, ^?^는 정확히 한 글자.", "e": "^a*.txt^에는 a.txt도 포함되고 ^a?.txt^에는 a1.txt가 포함된다.", "net": false, "src": "s24–25", "star": true, "group": "5장"},
+{"id": 6, "q": "^[abc]^, ^[1-5]^, ^[12]?^는 각각 몇 자리인가?", "a": "각각 1자리, 1자리, 2자리다. 대괄호 안에서는 한 글자만 고른다.", "e": "^[12]?^는 1 또는 2 뒤 임의의 한 글자다. 1a와 20이 맞는다.", "net": false, "src": "s25", "star": true, "group": "5장"},
+{"id": 7, "q": "^cd ~^, ^cd ~mina^, ^cd -^, ^cd ..^의 도착지는?", "a": "내 홈, mina의 홈, 직전 작업 디렉터리, 현재 위치의 상위 디렉터리.", "e": "^cd -^는 이동 기록을, ^cd ..^는 경로의 계층을 따른다.", "net": false, "src": "s26", "star": true, "group": "5장"},
+{"id": 8, "q": "^;^과 ^|^의 차이는?", "a": "^;^는 명령을 왼쪽부터 차례로 실행한다. ^|^는 앞 명령의 표준 출력을 뒤 명령의 표준 입력에 연결한다.", "e": "^pwd ; ls^는 순서, ^ls | wc -l^은 데이터 전달이다.", "net": false, "src": "s27", "star": true, "group": "5장"},
+{"id": 9, "q": "^A=hi^일 때 ^echo '$A' \"$A\"^는?", "a": "^$A hi^가 출력된다. 작은따옴표는 문자 그대로, 큰따옴표는 변수와 명령 치환을 허용한다.", "e": "큰따옴표 안에서 달러, 백쿼트, 특정 문자 앞의 역슬래시는 특수 기능을 유지한다.", "net": false, "src": "s28", "star": true, "group": "5장"},
+{"id": 10, "q": "백쿼트와 역슬래시의 역할은?", "a": "백쿼트는 명령 결과로 치환한다. 역슬래시는 다음 특수문자를 일반 문자로 취급하게 한다.", "e": "^echo `uname`^은 ^echo $(uname)^과 같다. ^echo \\$HOME^은 $HOME을 그대로 출력한다.", "net": false, "src": "s29–30", "star": true, "group": "5장"},
+{"id": 11, "q": "표준 입출력 번호와 리다이렉션을 짝지으면?", "a": "0은 표준 입력 ^\u003c^, 1은 표준 출력 ^>^, 2는 표준 오류 ^2>^다.", "e": "^wc -l \u003c a^는 파일로 입력받는다. ^ls data > out 2> err^는 두 출력을 나눈다.", "net": false, "src": "s32–45", "star": true, "group": "5장"},
+{"id": 12, "q": "정상 출력과 오류를 한 파일에 쓰는 순서는?", "a": "^ls data > all.log 2>&1^", "e": "먼저 표준 출력을 파일로 바꾼 뒤 오류에 그 목적지를 복제한다. 순서를 바꾸면 오류는 원래 표준 출력으로 간다.", "net": false, "src": "s44", "star": true, "group": "5장"},
+{"id": 13, "q": "셸 스크립트를 이용한 악성코드란?", "a": "여러 명령을 자동으로 실행하는 셸 스크립트의 기능을 악용해 시스템에 피해를 주거나 정보를 탈취하는 악성 프로그램이다.", "e": "정의에는 수단인 ‘명령 자동 실행’과 결과인 ‘피해·탈취’를 모두 쓴다.", "net": false, "src": "m1", "star": true, "group": "추가 PDF"},
+{"id": 14, "q": "악성 셸 스크립트의 일곱 유형은?", "a": "백도어 · 다운로더 · 정보 탈취 · 랜섬웨어 · DDoS · 루트킷 · 사회공학적 공격(피싱)", "e": "비인가 통로, 추가 파일, 유출, 금전 요구, 서비스 마비, 은폐, 속임수 순서로 떠올린다.", "net": false, "src": "m1–3", "star": true, "group": "추가 PDF"},
+{"id": 15, "q": "백도어·다운로더·정보 탈취형을 구별하는 단서는?", "a": "백도어는 비인가 접근 통로, 다운로더는 추가 악성 파일 유입, 정보 탈취형은 민감한 자료 유출이다.", "e": "자료의 이동 방향을 보면 다운로더와 정보 탈취형을 구별할 수 있다.", "net": false, "src": "m1–2", "star": true, "group": "추가 PDF"},
+{"id": 16, "q": "금전 요구, 다수 시스템에 의한 서비스 마비, 활동 은폐, 사칭은 각각?", "a": "랜섬웨어, DDoS, 루트킷, 사회공학적 공격(피싱).", "e": "한 사건에 여러 유형이 겹치면 문제에서 밑줄 친 행동으로 판단한다.", "net": false, "src": "m2–3", "star": true, "group": "추가 PDF"},
+{"id": 17, "q": "악성 스크립트에 대한 방어 방법 네 가지는?", "a": "파일 권한 최소화, 실행 전 출처와 내용 검증, 안티바이러스 등 보안 솔루션 사용, 로그 모니터링.", "e": "권한 → 검증 → 보안 솔루션 → 로그 순으로 외운다.", "net": false, "src": "m3", "star": true, "group": "추가 PDF"},
+{"id": 18, "q": "일반적인 회복력의 정의는?", "a": "불리한 사건에 대비해 준비하고 계획하며, 충격을 흡수하고 회복한 뒤 더 잘 적응하는 능력이다.", "e": "사건 전에는 준비, 진행 중에는 흡수, 이후에는 회복과 적응이다.", "net": false, "src": "r22", "star": true, "group": "추가 PDF"},
+{"id": 19, "q": "사이버 회복력의 정의를 한 문장으로 말하면?", "a": "부정적 사이버 이벤트에도 불구하고 의도한 결과를 지속적으로 제공할 수 있는 능력이다.", "e": "‘부정적 사건에도’, ‘의도한 결과’, ‘지속적 제공’을 모두 쓴다.", "net": false, "src": "r23", "star": true, "group": "추가 PDF"},
+{"id": 20, "q": "MITRE의 회복력 네 단계는?", "a": "예측(Anticipate) → 지속(Withstand) → 회복(Recover) → 진화(Adapt)", "e": "장애 대비 → 대체 수단으로 기능 유지 → 정상화 → 경험을 반영해 개선.", "net": false, "src": "r22–25", "star": true, "group": "추가 PDF"},
+{"id": 21, "q": "Shadowing anomaly의 조건과 심각도는?", "a": "최초 일치 방식에서 뒤 규칙의 조건이 앞 규칙의 부분집합이고 동작은 다르다. 심각도는 Critical Error다.", "e": "넓은 규칙이 위, 좁은 반대 규칙이 아래다. 뒤 규칙은 절대 적용되지 않는다.", "net": false, "src": "f1", "star": true, "group": "추가 PDF"},
+{"id": 22, "q": "전 부서 허용 다음에 총무부만 거부하면 어떤 결과인가?", "a": "총무부도 허용된다. 1번에서 이미 결정되므로 2번이 가려진다.", "e": "총무부 거부가 필요한 예외면 2번을 위로 옮긴다. 필요 없는 규칙이면 삭제한다.", "net": false, "src": "f1", "star": true, "group": "추가 PDF"},
+{"id": 23, "q": "Redundancy와 Shadowing의 공통점과 차이는?", "a": "둘 다 앞 규칙이 뒤 규칙의 범위를 포함한다. 동작이 같으면 Redundancy(Error), 다르면 Shadowing(Critical Error)이다.", "e": "중복 규칙은 제거해도 결과가 같다. 섀도잉은 뒤의 반대 동작이 반영되지 않는다.", "net": false, "src": "f1", "star": true, "group": "추가 PDF"},
+{"id": 24, "q": "Generalization과 Correlation을 구분하면?", "a": "동작이 다를 때 앞이 좁고 뒤가 넓으면 Generalization, 서로 일부만 겹치면 Correlation이다. 둘 다 Warning이다.", "e": "전자는 순서를 뒤집으면 Shadowing이다. 후자는 교집합의 처리 결과가 순서에 달려 있다.", "net": false, "src": "f1", "star": true, "group": "추가 PDF"},
+{"id": 25, "q": "판서의 인터넷부터 분기점까지 장비 순서는?", "a": "인터넷 → G/W(게이트웨이) → F/W(방화벽) → IDS(침입 탐지 시스템) → S/W(스위치)", "e": "방화벽은 정책에 따라 허용·차단하며 IDS는 이상 징후를 탐지해 알린다.", "net": true, "src": "n", "star": true, "group": "판서"},
+{"id": 26, "q": "판서의 DMZ와 내부망 장비를 각각 떠올려 보자.", "a": "DMZ에는 WAF → 웹 서버 → DB와 별도 메일 서버, 내부망에는 PC1~4와 F/S가 표시되어 있다.", "e": "WAF는 웹 애플리케이션 방화벽이다. DB 위치는 해당 판서에 따른 것으로 모든 망의 공통 규칙은 아니다.", "net": true, "src": "n", "star": true, "group": "판서"},
+{"id": 27, "q": "셸의 위치와 주요 기능 세 가지는?", "a": "사용자와 커널 사이에서 명령을 해석하고, 프로그래밍과 사용자 환경 설정 기능을 제공한다.", "e": "셸 스크립트는 여러 명령과 흐름을 묶어 자동화할 수 있는 셸 프로그램이다.", "net": false, "src": "s7–9", "star": false, "group": "5장"},
+{"id": 28, "q": "본셸·C셸·콘셸·배시셸의 명령 이름은?", "a": "^sh^, ^csh^, ^ksh^, ^bash^", "e": "Bash는 Bourne Again Shell이다. 수업의 Rocky Linux 기본 셸이다.", "net": false, "src": "s10–12", "star": false, "group": "5장"},
+{"id": 29, "q": "로그인 셸, 사용 가능한 셸, 서브 셸 종료는?", "a": "로그인 셸은 ^/etc/passwd^ 마지막 칸, 셸 목록은 ^/etc/shells^ 또는 ^chsh -l^, 종료는 ^exit^ 또는 Ctrl+D.", "e": "로그인할 때 시작되는 셸과 그 안에서 새로 띄운 셸을 구별한다.", "net": false, "src": "s14–18", "star": false, "group": "5장"},
+{"id": 30, "q": "^cd^, ^echo^, ^printf^의 특징은?", "a": "cd는 현재 셸의 작업 디렉터리를 바꾸는 내장 명령이다. echo는 문자열, printf는 형식을 지정한 출력을 다룬다.", "e": "^printf '%s\\n' Linux^는 Linux를 출력하고 줄을 바꾼다.", "net": false, "src": "s19–22", "star": false, "group": "5장"},
+{"id": 31, "q": "덮어쓰기 방지 옵션과 출력을 버리는 장치는?", "a": "^set -C^로 일반 파일 덮어쓰기를 막고 ^set +C^로 해제한다. ^/dev/null^은 받은 내용을 버린다.", "e": "^set -o noclobber^도 같은 설정이다.", "net": false, "src": "s37–43", "star": false, "group": "5장"},
+{"id": 32, "q": "일반 셸 변수와 환경 변수, ^set^과 ^env^를 구분하면?", "a": "환경 변수는 새로 실행하는 자식 프로세스에도 전달된다. set에는 둘 다 나오며 env는 환경 변수만 출력한다.", "e": "^echo \"$SHELL\"^은 기본 로그인 셸을 나타내는 변수 값을 출력한다.", "net": false, "src": "s51–55", "star": false, "group": "5장"},
+{"id": 33, "q": "변수 설정·내보내기·내보내기 해제·제거는?", "a": "^A=hi^ → ^export A^ → ^export -n A^ → ^unset A^", "e": "등호 양쪽은 붙인다. ^export A=hi^는 설정과 내보내기를 합친다.", "net": false, "src": "s56–59", "star": false, "group": "5장"},
+{"id": 34, "q": "별칭을 만들고 목록을 보고 삭제하려면?", "a": "^alias ll='ls -l'^ → ^alias^ → ^unalias ll^", "e": "공백이 들어간 값은 따옴표로 묶는다. 위치 인수를 다뤄야 하면 함수를 쓴다.", "net": false, "src": "s61–67", "star": false, "group": "5장"},
+{"id": 35, "q": "^history^, ^!!^, ^!42^, ^!ls^의 차이는?", "a": "명령 이력 표시, 직전 명령 재실행, 42번 재실행, ls로 시작하는 가장 최근 명령 재실행.", "e": "대화형 Bash에서 히스토리 확장이 켜진 경우다.", "net": false, "src": "s68–70", "star": false, "group": "5장"},
+{"id": 36, "q": "프롬프트 변수와 사용자·호스트·현재 폴더명 표시는?", "a": "^PS1^에서 ^\\u^는 사용자, ^\\h^는 호스트, ^\\W^는 현재 디렉터리 이름이다.", "e": "^[\\u@\\h \\W]^는 사용자와 호스트, 현재 폴더를 한 묶음으로 표시한다.", "net": false, "src": "s76–79", "star": false, "group": "5장"},
+{"id": 37, "q": "공통 환경 파일, 개인 환경 파일, 변경 사항 적용은?", "a": "공통 로그인 설정은 ^/etc/profile^, 개인 설정은 ^~/.bash_profile^과 ^~/.bashrc^ 등이 담당한다.", "e": "^source ~/.bashrc^ 또는 ^. ~/.bashrc^로 수정한 파일을 현재 셸에서 읽는다.", "net": false, "src": "s81–90", "star": false, "group": "5장"},
+{"id": 38, "q": "^/etc/passwd^ 일곱 필드 순서는?", "a": "로그인 ID → 암호 자리(x) → UID → 기본 GID → 설명 → 홈 디렉터리 → 로그인 셸", "e": "각 필드는 콜론으로 분리된다. 사용자 식별의 기준은 이름보다 UID다.", "net": false, "src": "u7–14", "star": false, "group": "9장"},
+{"id": 39, "q": "root UID와 일반 사용자 UID 시작 번호는?", "a": "root는 0, 강의의 Rocky Linux 기본 설정에서 일반 사용자는 1000부터다.", "e": "같은 UID를 쓰면 로그인 ID가 달라도 파일 권한 판단에서 같은 사용자로 취급된다.", "net": false, "src": "u9–11", "star": false, "group": "9장"},
+{"id": 40, "q": "^/etc/shadow^ 아홉 필드를 순서대로 말하면?", "a": "ID → 암호 정보 → 최종 변경일 → MIN → MAX → WARNING → INACTIVE → EXPIRE → 예약", "e": "최종 변경일은 1970년 1월 1일부터 지난 일수다. 암호 해시와 사용 기한을 따로 보호한다.", "net": false, "src": "u15–19", "star": false, "group": "9장"},
+{"id": 41, "q": "에이징의 MIN, MAX, WARNING, INACTIVE, EXPIRE는?", "a": "최소 변경 간격, 최대 사용 기간, 만료 전 경고 일수, 암호 만료 후 비활성까지 유예 일수, 계정 자체의 만료일.", "e": "만료 전 경고와 만료 후 유예를 구분한다. ^chage -l mina^로 조회한다.", "net": false, "src": "u18–19", "star": false, "group": "9장"},
+{"id": 42, "q": "암호를 해시로 관리할 때도 검증 정보 보호가 필요한 이유는?", "a": "일방향 해시를 쓰더라도 검증 정보가 유출되면 짧거나 흔한 암호는 추측에 취약하다.", "e": "계정 기본 정보와 분리해 접근을 제한하고 계정마다 길고 고유한 암호를 사용한다.", "net": false, "src": "k", "star": false, "group": "9장"},
+{"id": 43, "q": "기본 그룹, 보조 그룹과 그룹 보호 정보는 어디에 있는가?", "a": "^/etc/passwd^의 GID는 기본 그룹이다. ^/etc/group^의 멤버 목록은 보조 그룹 관계를 나타내고 ^/etc/gshadow^는 그룹 암호와 관리자 등을 관리한다.", "e": "group의 순서는 그룹명 → 암호 자리 → GID → 멤버다.", "net": false, "src": "u21–27", "star": false, "group": "9장"},
+{"id": 44, "q": "^/etc/login.defs^, ^/etc/default/useradd^, ^/etc/skel^의 역할은?", "a": "계정 정책 기본값, useradd의 기본 설정, 새 홈에 복사할 초기 파일이다.", "e": "^useradd -D^로 사용자 추가 기본값을 확인한다.", "net": false, "src": "u34–38", "star": false, "group": "9장"},
+{"id": 45, "q": "useradd의 ^-u^, ^-g^, ^-G^, ^-d^, ^-s^는?", "a": "UID, 기본 그룹, 보조 그룹, 홈 디렉터리, 로그인 셸을 지정한다.", "e": "^useradd -u 2000 -g lab -s /bin/bash mina^에서 lab은 기존 기본 그룹이다.", "net": false, "src": "u29–40", "star": false, "group": "9장"},
+{"id": 46, "q": "usermod에서 ^-l^과 ^-d^, userdel에서 ^-r^은?", "a": "^-l^은 로그인 ID 변경, ^-d^는 홈 경로 변경, ^-r^은 계정과 홈 등을 함께 삭제한다.", "e": "-d만으로 기존 파일이 새 위치로 옮겨지지 않는다. -r도 홈 밖의 모든 파일을 정리하지는 않는다.", "net": false, "src": "u41–49", "star": false, "group": "9장"},
+{"id": 47, "q": "그룹 생성, 번호 변경, 이름 변경, 삭제 명령은?", "a": "^groupadd lab^ → ^groupmod -g 3100 lab^ → ^groupmod -n dev lab^ → ^groupdel dev^", "e": "그룹명 변경은 새 이름이 먼저다. groupdel은 다른 계정의 기본 그룹 등 사용 조건을 확인해야 한다.", "net": false, "src": "u56–61", "star": false, "group": "9장"},
+{"id": 48, "q": "gpasswd의 멤버 추가·제외와 작업 그룹 변경은?", "a": "^gpasswd -a mina lab^, ^gpasswd -d mina lab^, ^newgrp lab^", "e": "gpasswd 옵션 뒤는 사용자, 그룹 순서다. newgrp는 새 셸에서 작업 그룹을 바꾼다.", "net": false, "src": "u62–69", "star": false, "group": "9장"},
+{"id": 49, "q": "RUID와 EUID는 어떤 ID인가?", "a": "RUID는 프로세스의 실제 사용자 ID다. EUID는 권한 검사에 쓰이는 유효 사용자 ID다.", "e": "^whoami^는 유효 사용자 이름, ^who am i^는 현재 터미널의 로그인 기록을 보여 준다.", "net": false, "src": "u75–83", "star": false, "group": "9장"},
+{"id": 50, "q": "^who^, ^w^, ^last^, ^id^, ^groups^의 차이는?", "a": "현재 로그인 명단, 현재 작업까지 표시, 과거 로그인 이력, 사용자·그룹 번호와 이름, 소속 그룹 목록.", "e": "^who -b^는 마지막 부팅 시각, ^who -q^는 로그인 이름과 수를 표시한다.", "net": false, "src": "u76–84", "star": false, "group": "9장"},
+{"id": 51, "q": "su와 sudo의 차이와 sudo의 권한 정책 파일은?", "a": "su는 다른 계정으로 전환한다. sudo는 정책이 허용한 명령을 지정한 사용자의 권한으로 수행한다.", "e": "기본 정책 파일은 ^/etc/sudoers^다. 강의의 sudo 예에서는 호출자 본인의 암호를 확인한다.", "net": false, "src": "u85–94", "star": false, "group": "9장"},
+{"id": 52, "q": "파일 소유자와 그룹을 함께 바꾸거나 그룹만 바꾸려면?", "a": "^chown mina:lab note.txt^, ^chgrp lab note.txt^", "e": "대문자 ^-R^은 디렉터리 아래에 재귀적으로 적용한다.", "net": false, "src": "u96–100", "star": false, "group": "9장"},
+{"id": 53, "q": "정보 보안의 세 요소를 한 문장씩 쓰면?", "a": "기밀성은 인가된 사람만 본다. 무결성은 무단 변경과 훼손을 막는다. 가용성은 필요할 때 이용할 수 있게 한다.", "e": "성적 정보의 유출, 조작, 서비스 중단은 각각 기밀성, 무결성, 가용성 문제다.", "net": false, "src": "l7–9", "star": false, "group": "15장"},
+{"id": 54, "q": "로그란 무엇이며 주요 저장 위치와 rsyslog 설정 파일은?", "a": "커널·서비스·프로그램이 남기는 상태와 사건 기록이다. 주로 ^/var/log^ 아래에 저장하며 rsyslog의 설정은 ^/etc/rsyslog.conf^에 둔다.", "e": "로그 순환은 파일이 무한히 커지지 않도록 나누어 보관한다.", "net": false, "src": "l14–23", "star": false, "group": "15장"},
+{"id": 55, "q": "^kern.crit^에서 점 앞뒤가 뜻하는 것은?", "a": "기능명과 우선순위다. 커널에서 발생한 crit 이상의 심각한 메시지를 선택한다.", "e": "심각한 순서는 emerg → alert → crit → err → warning → notice → info → debug다.", "net": false, "src": "l24–30", "star": false, "group": "15장"},
+{"id": 56, "q": "journalctl의 ^-n^, ^-f^, ^-p^, ^-b^는?", "a": "최근 개수, 실시간 추적, 우선순위, 부팅 단위로 조회한다.", "e": "^journalctl -n 5^는 최근 5개다. 시간 범위는 ^--since^와 ^--until^로 정한다.", "net": false, "src": "l31–42", "star": false, "group": "15장"},
+{"id": 57, "q": "firewalld의 영역과 허용 서비스 목록 확인 명령은?", "a": "영역(zone)은 네트워크의 신뢰 수준에 따라 서로 다른 정책을 묶는 단위다. ^firewall-cmd --list-services^", "e": "^firewalld^는 데몬, ^firewall-cmd^는 명령행 도구, ^firewall-config^는 GUI 도구다.", "net": false, "src": "l45–57", "star": false, "group": "15장"},
+{"id": 58, "q": "런타임과 영구 설정 차이는?", "a": "런타임은 즉시 적용되지만 재시작 때 사라질 수 있다. ^--permanent^는 저장하며 현재 실행 환경에 반영하려면 설정을 다시 불러와야 한다.", "e": "‘지금 동작하는가’와 ‘다시 시작해도 남는가’를 나누어 판단한다.", "net": false, "src": "l51–61", "star": false, "group": "15장"},
+{"id": 59, "q": "PAM의 의미와 인터페이스 4개는?", "a": "삽입형 인증 모듈이다. auth는 신원 확인, account는 계정 유효성, password는 암호 변경, session은 세션 관리다.", "e": "서비스별 설정 파일은 ^/etc/pam.d/^에 있다.", "net": false, "src": "l71–74", "star": false, "group": "15장"},
+{"id": 60, "q": "PAM의 required와 requisite는 실패하면 어떻게 다른가?", "a": "required는 보통 뒤 모듈의 처리까지 거쳐 실패를 알린다. requisite는 실패한 지점에서 즉시 실패를 반환한다.", "e": "둘 다 성공이 요구된다. 차이는 실패 반환 시점이다.", "net": false, "src": "l75–76", "star": false, "group": "15장"},
+{"id": 61, "q": "SELinux가 구현하는 접근통제와 세 모드는?", "a": "강제적 접근통제(MAC)다. Enforcing은 정책 강제, Permissive는 위반 기록, Disabled는 비활성이다.", "e": "^/etc/selinux/config^는 동작 모드와 정책 종류를 지정한다.", "net": false, "src": "l83–89", "star": false, "group": "15장"},
+{"id": 62, "q": "DAC, MAC, RBAC의 권한 결정 기준은?", "a": "DAC는 소유자 재량과 사용자 신분, MAC는 중앙 정책과 보안 등급, RBAC는 직무와 역할이다.", "e": "파일 소유자, 등급 문서, 인사팀 담당자를 각각 떠올린다.", "net": false, "src": "a1–6", "star": false, "group": "추가 PDF"},
+{"id": 63, "q": "ACL과 최소 권한 원칙의 의미는?", "a": "ACL은 객체에 대해 주체별로 허용된 권한을 기록한 접근제어목록이다. 최소 권한은 업무 수행에 꼭 필요한 권한만 부여하는 원칙이다.", "e": "접근 주체와 대상 객체, 가능한 동작을 구별한다.", "net": false, "src": "a3–6", "star": false, "group": "추가 PDF"},
+{"id": 64, "q": "RBAC에서 사용자와 역할의 관계, BLP와 Biba의 보호 목표는?", "a": "사용자와 역할은 다대다다. 강제적 접근통제 모델 중 BLP는 기밀성, Biba는 무결성을 중시한다.", "e": "역할 하나를 여러 사람이 가질 수 있고 한 사람이 여러 역할을 맡을 수도 있다.", "net": false, "src": "a5–6", "star": false, "group": "추가 PDF"},
+{"id": 65, "q": "강의에서 사이버 분쟁과 사이버 전쟁을 구분하는 단서는?", "a": "분쟁은 사이버 공격으로 보복이 유발되는 긴장 상태다. 전쟁은 국가 간 분쟁이 확대돼 군사작전의 일부로 사이버 공격이 이뤄지는 상태다.", "e": "러시아·우크라이나 사례에서는 대체 통신과 클라우드를 통한 핵심 기능 유지에 주목한다.", "net": false, "src": "r11–20", "star": false, "group": "추가 PDF"},
+{"id": 66, "q": "회복력 프로세스의 일곱 단계는?", "a": "자산 분류 → 위협 식별 → 중요도 구분 → 제어 배치 → 시험·검증 → 손상 복원 → 학습·진화", "e": "복원 후에는 경험을 반영해 구조와 절차를 바꾼다.", "net": false, "src": "r24", "star": false, "group": "추가 PDF"},
+{"id": 67, "q": "CRR의 이름과 목적은?", "a": "Cyber Resilience Review. CERT-RMM을 토대로 조직의 회복력 관행을 10개 도메인에서 자체 평가하고 개선한다.", "e": "자산·제어·구성 및 변경·취약점·사고·서비스 연속성·위험·외부 종속성 관리, 교육 및 인식, 상황 인식이다.", "net": false, "src": "r33–38", "star": false, "group": "추가 PDF"},
+{"id": 68, "q": "MIL 0에서 5까지 여섯 수준은?", "a": "0 불완전 → 1 수행 → 2 계획 → 3 관리 → 4 측정 → 5 정의", "e": "최고 단계는 정의됨이다. CRR의 도메인별 관행 성숙도를 나타낸다.", "net": false, "src": "r39–40", "star": false, "group": "추가 PDF"},
+{"id": 69, "q": "강의에서 미국·EU·한국의 회복력 정책을 설명할 때 든 사례는?", "a": "미국은 CISA 전략 계획, EU는 사이버 회복력법(CRA), 한국은 국가 사이버안보 기본계획이다.", "e": "자료의 핵심어는 각각 위험 감소, 디지털 제품 수명 주기, 국가 핵심인프라다.", "net": false, "src": "r29–31", "star": false, "group": "추가 PDF"},
+{"id": 70, "q": "두 방화벽 규칙의 범위를 비교할 다섯 항목은?", "a": "프로토콜, 출발지 IP, 출발지 포트, 목적지 IP, 목적지 포트.", "e": "한 규칙의 모든 조건이 다른 규칙보다 같거나 좁고 하나 이상이 더 좁으면 진부분집합이다. 그 뒤에 허용·거부 동작을 비교한다.", "net": false, "src": "f1", "star": true, "group": "추가 PDF"},
+{"id": 71, "q": "패스워드 에이징을 확인하는 명령과 최소·최대·경고 일수 옵션은?", "a": "^chage -l mina^로 확인한다. ^-m^은 최소, ^-M^은 최대, ^-W^는 경고 일수다.", "e": "소문자 m은 minimum, 대문자 M은 maximum, 대문자 W는 warning이다.", "net": false, "src": "u45–47", "star": false, "group": "9장"}];
+const $=s=>document.querySelector(s), app=$('#app'),storeKey='linux-final.2026.1';
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const fmt=v=>esc(v).replace(/\^([^^]+)\^/g,'<code>$1</code>');
+const paths={
+ term:'M5 6l6 6-6 6M13 18h7', exam:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4',
+ card:'M7 7h14v13H7zM3 16V3h14M11 12h6m-6 4h4',book:'M12 6C9 4 5 4 2 5v14q5-2 10 0 5-2 10 0V5q-6-1-10 1v13',
+ wrong:'M7 4H5a2 2 0 0 0-2 2v14h14v-3M9 3h12v12H9zM13 7l4 4m-4 0 4-4',print:'M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1',
+ arr:'M4 12h16m-7-7 7 7-7 7',next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',back:'M20 12H4m7-7-7 7 7 7',
+ star:'m12 2 3.1 6.4 7 .9-5.1 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-.9Z',
+ pen:'m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M5 16l3 3',stack:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+ check:'m4 12 5 5L20 6',redo:'M4 5v6h6M4 11a8 8 0 1 1 2 7',cross:'m6 6 12 12M6 18 18 6',down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ shuffle:'M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
+ list:'M4 5h1m3 0h12M4 12h1m3 0h12M4 19h1m3 0h12'
+};
+function icon(k){return `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`}
+const act=(txt,op,cl='btn primary',disabled=false)=>`<button class="${cl}" data-act="${op}" ${disabled?'disabled':''}>${txt}</button>`;
+function mix(list){const a=[...list];for(let i=a.length-1;i>0;--i){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let db={sessions:{},wrong:[],master:{},decks:{},history:{}};
+try{Object.assign(db,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(db))}catch{$('#save').textContent='저장 공간을 사용할 수 없어 현재 탭에서만 기록됩니다.'}}
+let timeout;
+function toast(text){clearTimeout(timeout);$('#notice').textContent=text;timeout=setTimeout(()=>$('#notice').textContent='',2300)}
+const groups=['전체','강조·판서','5장','9장','15장','추가 PDF','판서'];
+const labels=['전체 범위','강조·판서','5장 셸 사용법','9장 사용자 관리','15장 보안 기초','추가 PDF','강의 판서'];
+const names={s:'5장 셸 사용법',u:'9장 사용자 관리',l:'15장 리눅스 보안의 기초',m:'악성 셸 스크립트 PDF',f:'방화벽 이상규칙 PDF',a:'접근통제 PDF',r:'사이버 회복력 PDF',n:'네트워크 구성도 판서',h:'해시 특징 판서',k:'9장 암호크랙 보충 자료 · 사용자 관리 15–16쪽'};
+const hashURL='https://csrc.nist.gov/glossary/term/cryptographic_hash_function';
+function ref(x){let k=x.src[0],n=x.src.slice(1);return `<span class="src">${names[k]}${n?' '+n+('sul'.includes(k)?'번 슬라이드':'쪽'):''}${k==='h'?` · <a href="${hashURL}" target="_blank" rel="noreferrer">NIST 용어 해설 ↗</a>`:''}</span>`}
+const diagram=`<div class="diagram" role="img" aria-label="판서에서 인터넷은 G/W, F/W, IDS, S/W를 거쳐 DMZ와 내부망으로 갈라진다. DMZ에는 WAF, 웹 서버, DB와 메일이 있고 내부망에는 PC1부터 PC4와 F/S가 있다."><div class="line">${['인터넷','G/W','F/W','IDS','S/W'].map(t=>`<span class="node">${t}</span>`).join('<i></i>')}</div><div class="stem"></div><div class="fork"></div><div class="nets"><div><b>DMZ</b>WAF → 웹 서버 → DB<br>메일 서버</div><div><b>내부망</b>PC1 · PC2 · PC3 · PC4<br>F/S</div></div></div>`;
+const topic=(x,g)=>!g||(g===1?x.star:x.group===groups[g]);
+const progress=(n,m)=>`<div class="bar"><i style="width:${100*n/(m||1)}%"></i></div>`;
+const priority=x=>x.star?`<span class="pill gold">${icon('star')}${'hn'.includes(x.src[0])?'판서':'강조'}</span>`:'';
+const pageTitle=(name,desc)=>`<h1>${name}</h1><p class="pagesub">${desc}</p>`;
+const roundNames=['핵심 개념 점검','유사 개념 구분','명령어와 사례 적용','실전 종합 연습'];
+const rounds=[1,2,3,4];
+let view='',key='',reviewFilter='all',deckFilter=1,noteFilter=1,flipped=false,search='';
+function header(){
+ const tabs=[['home','exam','모의고사'],['cards','card','암기 카드'],['notes','book','핵심 정리'],['wrong','wrong','오답 노트']];
+ $('#header').innerHTML=`<div class="head between"><a class="brand" href="#home"><span class="mark">${icon('term')}</span>리눅스 기말노트</a><nav aria-label="주 메뉴">${tabs.map(([k,i,t])=>`<a href="#${k}" ${(view===k||(k==='home'&&['quiz','practice'].includes(view)))?'class="on" aria-current="page"':''}>${icon(i)}${t}${k==='wrong'?`<span class="counter">${db.wrong.length}</span>`:''}</a>`).join('')}</nav><a class="mini" href="#print">${icon('print')} 인쇄 자료</a></div>`;
+}
+function answered(s,id){return String(s.responses[id]??'').trim()!==''}
+const answeredCount=s=>s.ids.filter(id=>answered(s,id)).length;
+const correctCount=s=>s.ids.filter(id=>s.grades[id]===true).length;
+const pending=s=>s.ids.filter(id=>s.grades[id]==null).length;
+function home(){
+ const played=n=>db.sessions[n],completed=rounds.filter(n=>played(n)?.submitted&&!pending(played(n))).length;
+ const pick=rounds.find(n=>played(n)&&!played(n).submitted)||rounds.find(n=>!played(n))||rounds.find(n=>pending(played(n)))||1;
+ const advanced=played(pick);
+ const action=!advanced?'시작하기':!advanced.submitted?'이어풀기':pending(advanced)?'채점하기':'결과 보기';
+ const options=[['star','','교수님 강조·판서','특수문자, 해시, 회복력 등','star'],['term','blue','명령어 쓰기','직접 입력하고 답 비교하기','cmd'],['pen','violet','서술형 연습','정의와 핵심어로 직접 채점하기','essay'],['stack','mint','범위별 연습','강조한 7개 주제 또는 강의자료별로','topics']];
+ app.innerHTML=`<section class="hero"><div class="art">${$('#art').innerHTML}</div><div class="eyebrow">리눅스활용및실습 &nbsp;·&nbsp; 5장, 9장, 15장 + 추가 자료</div><h1>리눅스 기말 모의고사</h1><p>회당 25문항 &nbsp;·&nbsp; 4지선다 16개, 명령어 4개, 서술형 5개</p><div class="cluster">${act(pick+'회 '+action+' '+icon('arr'),'exam:'+pick)}<a class="btn" href="#cards/1">${icon('card')} 핵심 암기 카드</a></div></section>
+ <div class="grid"><section><div class="between sect"><h2>회차별 모의고사</h2><small>${completed} / 4회 완료</small></div><div class="col">${rounds.map(n=>{
+  const s=played(n),end=s?.submitted,sub=!s?'25문항 · 100점':end?(pending(s)?'직접 채점 '+pending(s)+'문항 남음':'최근 '+correctCount(s)*4+'점 · 최고 '+db.history[n]+'점'):answeredCount(s)+' / 25문항 작성';
+  return `<button class="tile" data-act="exam:${n}"><span class="num">0${n}</span><div class="grow"><h3>${n}회 &nbsp;${roundNames[n-1]}</h3><small>${sub}</small></div><span class="badge ${!s?'':end&&!pending(s)?'ok':'do'}">${!s?'미응시':end?(pending(s)?'채점 중':'완료'):'진행 중'}</span>${icon('next')}</button>`}).join('')}</div></section>
+ <section><div class="between sect"><h2>집중 연습</h2><small>한 문제씩 해설 확인</small></div><div class="panel practices">${options.map(([i,c,t,d,k])=>`<button class="practice" data-act="launch:${k}"><span class="chip ${c}">${icon(i)}</span><div class="grow"><b>${t} ${k==='topics'?'':`<span class="muted"> · ${subset(k).length}문항</span>`}</b><small>${d}</small></div>${icon('next')}</button>`).join('')}</div></section></div>`
+}
+const focusNames=['특수문자와 따옴표','리다이렉션 > · >>','해시의 세 가지 특징','악성 셸 스크립트','회복력 정의와 단계','방화벽 이상규칙','네트워크 구성도'];
+function focusOf(x){
+ if(!x.star)return -1;
+ const c=x.src[0];
+ return c==='s'?(parseInt(x.src.slice(1),10)<31?0:1):({h:2,k:2,m:3,r:4,f:5,n:6}[c]??-1);
+}
+function subset(k){return bank.filter(x=>k==='star'?x.star:k==='cmd'?x.t==='명령어':k==='essay'?x.t==='서술형':k==='wrong'?db.wrong.includes(x.id):k.startsWith('g')?topic(x,+k.slice(1)):k.startsWith('f')?focusOf(x)===+k.slice(1):x.exam===+k)}
+function topics(){
+ const tile=(k,t)=>`<button class="tile" data-act="launch:${k}"><b class="grow">${esc(t)}</b><span class="muted">${subset(k).length}문항</span>${icon('next')}</button>`;
+ app.innerHTML=`${pageTitle('범위별 연습','각 회차에서 고른 범위의 문제를 섞어 한 문제씩 풀어요.')}<div class="grid ranges"><section><div class="between sect"><h2>교수님 강조·판서</h2></div><div class="col">${focusNames.map((t,i)=>tile('f'+i,t)).join('')}</div></section><section><div class="between sect"><h2>강의자료별</h2></div><div class="col">${[2,3,4,5,6,0].map(i=>tile('g'+i,labels[i])).join('')}</div></section></div>`
+}
+function launch(k,restart=false){
+ if(k==='topics'){location.hash='practice';return}
+ let old=db.sessions[k],exam=rounds.includes(+k),rows=subset(k);
+ if(!rows.length)return toast('복습할 문제가 없습니다.');
+ if(!old||restart||(!exam&&old.submitted)||k==='wrong'){
+  let ids=(exam?rows:mix(rows)).map(x=>x.id);
+  const choices={};
+  let slots=mix(Array.from({length:16},(_,i)=>i%4));
+  ids.forEach(id=>{if(bank[id].o){let a=mix([1,2,3]);a.splice(exam?slots.pop():Math.floor(Math.random()*4),0,0);choices[id]=a}});
+  const title=exam?k+'회 모의고사':({star:'교수님 강조·판서',cmd:'명령어 쓰기',essay:'서술형 연습',wrong:'오답 다시 풀기'}[k]||(k.startsWith('f')?focusNames[+k.slice(1)]:labels[+k.slice(1)]+' 연습'));
+  db.sessions[k]={ids,choices,title,exam,idx:0,responses:{},grades:{},submitted:false,prevBest:db.history[k]||0};save();
+ }
+ reviewFilter='all';
+ if(location.hash==='#quiz/'+k)render();else location.hash='quiz/'+k
+}
+function optionList(s,x){
+ let id=x.id,checked=s.grades[id]!==undefined;
+ return `<div class="col opts">${s.choices[id].map((i,n)=>{let active=s.responses[id]===i;return `<button aria-pressed="${active}" data-act="pick:${i}" class="opt ${active?'sel':''} ${!checked?'':i===0?'right':active?'bad':''}" ${checked?'disabled':''}><span>${n+1}</span><span>${fmt(x.o[i])}</span></button>`}).join('')}</div>`
+}
+function boxCount(s){return s.exam?answeredCount(s):Object.keys(s.grades).length}
+function questionMap(s){
+ const n=boxCount(s);return `<div class="between"><b>${s.exam?'답안 현황':'연습 현황'}</b><span class="muted" id="answered">${n} / ${s.ids.length}</span></div><div class="top" id="bar">${progress(n,s.ids.length)}</div><div class="map">${s.ids.map((id,j)=>`<button class="box ${s.idx===j?'here':''} ${(s.exam?answered(s,id):s.grades[id]!==undefined)?'done':''}" data-act="goto:${j}">${j+1}</button>`).join('')}</div>${s.exam?act('답안 제출','submit','btn primary'):act('연습 마치기','submit','btn soft')}<div class="subline"></div><p class="muted">${s.exam?'제출하면 4지선다와 명령어는 자동 채점되고 서술형은 모범답안을 보고 직접 채점합니다.':'문제마다 해설을 확인하세요. 연습을 마치면 확인한 문제만 결과에 반영됩니다.'}</p>`
+}
+function renderQuiz(){
+ let s=db.sessions[key];if(!s){if(/^(?:[1-4]|g[0-6]|f[0-6]|cmd|essay|star)$/.test(key))return launch(key);location.hash='home';return}if(s.submitted)return summary(s);
+ let x=bank[s.ids[s.idx]],id=x.id,checked=s.grades[id]!==undefined,cmd=x.t==='명령어',last=s.idx===s.ids.length-1;
+ const feedback=checked?solution(s,x):'';
+ app.innerHTML=`<div class="between sect"><a class="text" href="#${key==='wrong'?'wrong':'home'}">${icon('back')} 목록</a><h3>${s.title}</h3><span class="muted">${s.idx+1} / ${s.ids.length}</span></div>
+ <div class="paper"><section class="panel quiz"><div class="between"><div class="cluster"><span class="pill">${x.t}</span>${s.exam?'':priority(x)}</div><span class="muted">${x.group} ${s.exam?' · 4점':''}</span></div>
+ <h2>${s.idx+1}. ${fmt(x.q)}</h2>${x.net?diagram:''}
+ ${x.o?optionList(s,x):`<textarea id="response" aria-label="${x.t} 답안" placeholder="${cmd?'명령어를 입력하세요':'답안을 작성하세요'}" spellcheck="false" autocorrect="off" autocapitalize="off" class="${cmd?'cmd mono':''}" ${checked?'readonly':''}>${esc(s.responses[id])}</textarea><small>${cmd?'입력한 명령은 실행되지 않습니다.':'모범답안의 채점 포인트와 비교해 직접 채점합니다.'}</small>`}
+ ${feedback}<div class="between top">${act(icon('prev')+' 이전','goto:'+(s.idx-1),'btn',!s.idx)}${!s.exam&&!checked?act('정답 확인','check'):last?act(s.exam?'답안 제출':'연습 마치기','submit'):act('다음 문제 '+icon('arr'),'goto:'+(s.idx+1),'btn primary',checked&&s.grades[id]===null)}</div>
+ </section><aside class="panel side">${questionMap(s)}</aside></div>`
+}
+function sameCommand(a,b){
+ const norm=v=>v.trim().replace(/^sudo[ \t]+/,'').replace(/[ \t]+/g,' ').replace(/(>>?|<) +/g,'$1').replace(/([^\d\s]) (>>?|<)/g,'$1$2');
+ return norm(a)===norm(b);
+}
+function score(s,x){
+ if(!answered(s,x.id))return false;
+ if(x.o)return s.responses[x.id]===0;
+ if(x.t==='명령어')return x.a.some(a=>sameCommand(s.responses[x.id],a));
+ return null
+}
+function setGrade(s,id,val){
+ s.grades[id]=val;
+ if(val===false&&!db.wrong.includes(id))db.wrong.push(id);
+ if(val===true)db.wrong=db.wrong.filter(i=>i!==id)
+}
+function record(s){
+ if(s.exam&&s.submitted&&!pending(s))db.history[key]=Math.max(s.prevBest||0,correctCount(s)*4);
+ save();header()
+}
+function submit(s){
+ if(s.submitted)return;
+ let left=s.ids.length-answeredCount(s);
+ if(s.exam){
+  if(!confirm((left?`미응답 ${left}문항은 오답으로 처리됩니다.\n`:'')+'지금 답안을 제출하고 채점할까요?'))return;
+  s.ids.forEach(id=>setGrade(s,id,score(s,bank[id])))
+ }else{
+  const done=s.ids.filter(id=>s.grades[id]!==undefined);
+  if(!done.length)return toast('먼저 한 문제 이상 정답을 확인하세요.');
+  if(done.length<s.ids.length&&!confirm('확인한 '+done.length+'문항만 채점하고 연습을 마칠까요?'))return;
+  s.ids=done
+ }
+ s.submitted=true;record(s);reviewFilter=pending(s)?'pending':'all';render()
+}
+function solution(s,x){
+ const id=x.id,g=s.grades[id],ans=x.o?fmt(x.o[0]):x.t==='명령어'?`<code>${esc(x.a[0])}</code>`:fmt(x.a[0]),written=x.t==='서술형';
+ const value=answered(s,id)?(x.o?fmt(x.o[s.responses[id]]):esc(s.responses[id])):'미응답';
+ return `<div class="feedback"><span class="badge ${g==null?'do':g?'ok':'warn'}">${g==null?'직접 채점':g?'정답':'오답'}</span>
+ ${s.submitted?`<p class="typed"><b>내 답안</b> &nbsp;${value}</p>`:''}
+ <p><b>${written?'모범답안':'정답'}</b> &nbsp;${ans}</p>
+ ${written?`<div class="cluster"><b class="muted">채점 포인트</b>${x.e.split(' / ').map(c=>`<span class="criteria">${esc(c)}</span>`).join('')}</div>`:`<p>${fmt(x.e)}</p>`}
+ ${!x.o&&answered(s,id)?`<p class="muted">${written?'채점 포인트를 충분히 담았는지 확인하세요.':'다른 표현으로 같은 동작을 썼다면 직접 정정할 수 있어요.'}</p><div class="cluster">${act(icon('check')+' 맞았어요','grade:'+id+':1','mini '+(g===true?'ok':''))}${act(icon('cross')+' 틀렸어요','grade:'+id+':0','mini '+(g===false?'warn':''))}</div>`:''}
+ ${ref(x)}</div>`
+}
+function reviewBlock(s,id,j){
+ const x=bank[id];
+ return `<article id="review${id}" class="panel review"><div class="cluster"><span class="pill">${x.t}</span>${priority(x)}</div><h3>${j+1}. ${fmt(x.q)}</h3>${x.net?diagram:''}${solution(s,x)}</article>`
+}
+function summary(s){
+ let n=correctCount(s),total=s.ids.length,unknown=pending(s),wrong=total-unknown-n;
+ if(reviewFilter==='pending'&&!unknown)reviewFilter=wrong?'wrong':'all';
+ if(reviewFilter==='wrong'&&!wrong)reviewFilter='all';
+ const list=s.ids.map((id,j)=>reviewFilter==='all'||(reviewFilter==='pending'?s.grades[id]==null:s.grades[id]===false)?reviewBlock(s,id,j):'').join('');
+ app.innerHTML=`<div class="prose"><div class="between sect"><h2>${s.title} 결과</h2><a class="mini" href="#home">목록으로</a></div><section class="panel">
+ <div class="between"><b class="big">${s.exam?(unknown?'현재 ':'')+n*4+'점':n+' / '+total+' 정답'}</b><span class="badge ${unknown?'do':'ok'}">${unknown?'채점 대기 '+unknown+'문항':'채점 완료'}</span></div>
+ <div class="top">${progress(n,total)}</div><p class="pagesub">정답 ${n}개 &nbsp;·&nbsp; 오답 ${wrong}개 ${unknown?' · 아래에서 답안별로 직접 채점하세요.':''}</p>
+ <div class="cluster top">${act(icon('redo')+' 다시 풀기','redo','mini')}<a class="mini" href="#wrong">오답 노트</a>${s.exam&&+key<4?act('다음 회차 '+icon('next'),'exam:'+(+key+1),'mini soft'):''}</div></section>
+ <div class="cluster tools">${[['pending','직접 채점',unknown],['wrong','오답',wrong],['all','전체 해설',total]].map(([k,t,c])=>c?act(t+' '+c,'filter:'+k,'filter '+(reviewFilter===k?'on':'')):'').join('')}</div><div class="sheet">${list}</div></div>`
+}
+function wrongPage(){
+ app.innerHTML=`<section class="prose">${pageTitle('오답 노트','틀린 문제는 여기에 모이고, 다시 맞히면 자동으로 빠집니다.')}
+ ${db.wrong.length?`<div class="between tools"><b>${db.wrong.length}문항</b>${act('오답 다시 풀기 '+icon('arr'),'launch:wrong')}</div>
+ <div class="col">${db.wrong.map(id=>{let x=bank[id];return `<article class="panel"><div class="cluster sect"><span class="pill">${x.exam}회 · ${x.t}</span>${priority(x)}</div><h3>${fmt(x.q)}</h3>${x.net?diagram:''}<details class="top"><summary class="link" style="cursor:pointer">정답과 해설</summary><div class="feedback"><b>${x.o?fmt(x.o[0]):x.t==='명령어'?`<code>${esc(x.a[0])}</code>`:fmt(x.a[0])}</b><p>${fmt(x.e)}</p>${ref(x)}</div></details></article>`}).join('')}</div>`:`<div class="empty panel top2"><span class="chip mint">${icon('check')}</span><h2>복습할 오답이 없어요</h2><p class="pagesub">모의고사나 집중 연습을 시작해 보세요.</p><a class="btn primary top" href="#home">모의고사로 이동</a></div>`}</section>`
+}
+function tabs(active,kind,extra=false){
+ const list=extra?[...groups,'다시 볼 카드']:groups;
+ return `<div class="cluster tools">${list.map((title,i)=>act(title,kind+':'+i,'filter '+(i===active?'on':''))).join('')}</div>`
+}
+function activeDeck(reset=false){
+ let f=deckFilter,ids=cards.filter(x=>f===7?db.master[x.id]===false:topic(x,f)).map(x=>x.id);
+ let d=db.decks[f];
+ if(!d||reset){d={ids:reset?mix(ids):ids,i:0};db.decks[f]=d}
+ return d
+}
+function deck(){
+ const d=activeDeck(),total=d.ids.length,x=cards[d.ids[d.i]],known=d.ids.filter(id=>db.master[id]===true).length,recheck=Object.values(db.master).filter(v=>v===false).length;
+ app.innerHTML=`<section class="deck">${pageTitle('암기 카드','먼저 소리 내서 답한 뒤 카드를 눌러 확인하세요.')}${tabs(deckFilter,'deck',true)}
+ ${x?`<div class="between sect"><span class="cardno">${d.i+1} / ${total} &nbsp;·&nbsp; 외웠어요 ${known}개</span>${act(icon('shuffle')+' 섞기','shuffle','text row')}</div>
+ ${progress(d.i+1,total)}<button class="panel flip top ${flipped?'answer':''}" data-act="flip">
+ <div class="between"><div class="cluster"><span class="pill">${x.src[0]==="n"?"네트워크":x.src[0]==="h"?"해시":x.group}</span>${priority(x)}</div><span class="muted">${db.master[x.id]===true?'외웠어요':db.master[x.id]===false?'다시 볼 카드':flipped?'답변':'질문'}</span></div>
+ <div>${flipped?`<h2>${fmt(x.a)}</h2>${x.net?diagram:''}<p>${fmt(x.e)}</p>`:`<h2>${fmt(x.q)}</h2>`}</div><span class="link row">${icon('redo')} ${flipped?'질문 보기':'정답 보기'}</span></button>
+ ${flipped?ref(x):''}
+ <div class="between flashactions">${act(icon('prev')+' 이전','cardprev','btn',!d.i)}${act('다시 볼래요','learn:0','btn soft') }${act('외웠어요 '+icon('check'),'learn:1')}</div>`:
+ `<div class="panel empty top"><span class="chip mint">${icon('card')}</span><h2>${total?'이번 카드 묶음을 다 봤어요':'다시 볼 카드가 없어요'}</h2><p class="pagesub">${total?'총 '+total+'개 중 '+known+'개를 외웠어요. ':''}다시 볼 카드가 전체 ${recheck}개 있어요.</p><div class="cluster top" style="justify-content:center">${recheck?act('다시 볼 카드 모아보기','deck:7'):''}${act('처음부터 보기',total?'resetDeck':'deck:0','btn soft')}<a class="btn" href="#home">문제 풀기</a></div></div>`}</section>`
+}
+const compare=`<section class="panel"><h3>방화벽 이상규칙 판별표</h3><p class="muted">위에서 처음 일치한 규칙만 적용한다. 범위와 동작을 차례로 비교한다.</p>
+ <table class="summary top"><thead><tr><th>앞 → 뒤</th><th>동작</th><th>분류</th><th>심각도</th></tr></thead><tbody>${[['넓음 → 좁음','다름','Shadowing','Critical Error'],['넓음 → 좁음','같음','Redundancy','Error'],['좁음 → 넓음','다름','Generalization','Warning'],['일부만 교차','다름','Correlation','Warning']].map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></section>`;
+function noteBlock(x){return `<article class="panel note"><h3>${fmt(x.q)}</h3><p>${fmt(x.a)}</p>${x.net&&x.id===25?diagram:''}<p class="muted">${fmt(x.e)}</p>${ref(x)}</article>`}
+function notesBody(){
+ const q=search.trim().toLowerCase(),list=cards.filter(c=>topic(c,noteFilter)&&(!q||[c.q,c.a,c.e,names[c.src[0]]].some(v=>v.toLowerCase().includes(q))));
+ $('#noteBody').innerHTML=`<div class="between sect"><b>${list.length}개 개념</b><a class="link" href="#cards/${noteFilter}">카드로 외우기 ${icon('arr')}</a></div>
+ <div class="col">${list.some(c=>c.src[0]==='f')?compare:''}${list.map(noteBlock).join('')||'<p>맞는 개념이 없습니다. 범위나 검색어를 바꿔 보세요.</p>'}</div>`
+}
+function notes(){
+ app.innerHTML=`<section class="prose">${pageTitle('핵심 정리','강조한 개념과 판서를 먼저 보고, 범위별로 필요한 내용만 찾아보세요.')}<div class="noPrint">${tabs(noteFilter,'notes')}<div class="row sect"><input class="notesearch" type="search" aria-label="개념 검색" id="find" placeholder="선택한 범위에서 검색" value="${esc(search)}">${act(icon('print')+' 인쇄','printnow','mini')}</div></div><div id="noteBody"></div></section>`;notesBody()
+}
+function printPage(){
+ const rows=[['cram','시험 직전 핵심 정리','특수문자부터 네트워크 판서까지'],['exams','모의고사 문제지','1~4회 총 100문항 · 정답 제외'],['answers','정답과 해설','명령어 예시와 서술형 채점 포인트 포함']];
+ const base=location.protocol==='file:'?'https://o3oc4t.github.io/linux-final/':'./';
+ app.innerHTML=`<section class="prose">${pageTitle('인쇄 자료','A4 용지에 맞춘 PDF입니다. 문제지와 정답을 따로 열 수 있어요.')}<div class="col top">${rows.map(([name,t,d])=>`<a class="tile" style="color:inherit" target="_blank" rel="noopener" href="${base}${name}.pdf"><span class="chip blue">${icon('print')}</span><div class="grow"><h3>${t}</h3><small>${d}</small></div><span class="mini">PDF ${icon('down')}</span></a>`).join('')}</div><p class="muted top">PDF를 열려면 인터넷 연결이 필요합니다. 핵심 정리 탭에서는 현재 범위만 골라서 바로 인쇄할 수 있어요.</p><a class="btn top" download="리눅스_기말노트.html" href="index.html">${icon('down')} 오프라인 HTML 저장</a></section>`
+}
+function render(scroll=true){
+ [view,key]=location.hash.slice(1).split('/');if(!view)view='home';
+ header();
+ ({home,quiz:renderQuiz,practice:topics,cards:deck,notes,wrong:wrongPage,print:printPage}[view]||home)();
+ if(scroll)window.scrollTo(0,0)
+}
+function navigate(){
+ const [v,f]=location.hash.slice(1).split('/');
+ if(v==='cards'){if(f!==undefined&&groups[+f])deckFilter=+f;flipped=false}
+ if(v==='quiz')reviewFilter=pendingSafe(f)?'pending':'all';
+ render()
+}
+function pendingSafe(f){return db.sessions[f]?.submitted&&pending(db.sessions[f])}
+app.addEventListener('input',e=>{
+ if(e.target.id==='find'){search=e.target.value;notesBody();return}
+ if(e.target.id!=='response')return;
+ const s=db.sessions[key];s.responses[s.ids[s.idx]]=e.target.value;save();
+ $('.side').innerHTML=questionMap(s)
+});
+app.addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const [op,v,flag]=btn.dataset.act.split(':'),n=Number(v),s=db.sessions[key],id=s?.ids[s.idx],x=bank[id];
+ if(op==='exam'||op==='launch')return launch(v);
+ if(op==='redo'){if(confirm('저장된 이번 답안을 지우고 처음부터 풀까요?'))launch(key,true);return}
+ if(op==='pick'){if(s.grades[id]===undefined){s.responses[id]=n;save();render(false);$('.opt.sel').focus({preventScroll:true})}return}
+ if(op==='goto'&&s.ids[n]!=null){s.idx=n;save();render();return}
+ if(op==='submit')return submit(s);
+ if(op==='check'){
+  if(!answered(s,id)&&!confirm('답이 비어 있습니다. 오답으로 기록하고 해설을 볼까요?'))return;
+  setGrade(s,id,score(s,x));record(s);render(false);$('.feedback').scrollIntoView({block:'nearest'});return
+ }
+ if(op==='grade'){
+  const pos=btn.getBoundingClientRect().top,filtered=reviewFilter;
+  setGrade(s,n,flag==='1');record(s);render(false);
+  if(s.submitted){
+   if(reviewFilter!==filtered)window.scrollTo(0,0);
+   else if($('#review'+n))window.scrollBy(0,app.querySelector('[data-act="grade:'+n+':'+flag+'"]').getBoundingClientRect().top-pos);
+   else if(reviewFilter==='pending')$('.review')?.scrollIntoView({block:'start'})
+  }
+  return
+ }
+ if(op==='filter'){reviewFilter=v;summary(s);return}
+ if(op==='printnow'){window.print();return}
+ if(op==='notes'){noteFilter=n;search='';notes();return}
+ if(view!=='cards')return;
+ const d=activeDeck();
+ if(op==='deck'){
+  deckFilter=n;if(n===7)delete db.decks[7];if(activeDeck().i>=activeDeck().ids.length)activeDeck().i=0;
+  history.replaceState(null,'',n===7?'#cards':'#cards/'+n)
+ }
+ if(op==='cardprev')d.i=Math.max(0,d.i-1);
+ if(op==='shuffle')activeDeck(true);
+ if(op==='resetDeck')d.i=0;
+ if(op==='learn'){db.master[d.ids[d.i]]=!!n;d.i++}
+ flipped=op==='flip'?!flipped:false;save();deck()
+});
+window.addEventListener('hashchange',navigate);
+window.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target.matches('input,textarea,select'))return;
+ if(view==='quiz'&&!db.sessions[key]?.submitted){
+  if(/^[1-4]$/.test(e.key))document.querySelectorAll('.opt')[+e.key-1]?.click()
+  if(e.key==='ArrowRight')$('.quiz .between.top button:last-child')?.click();
+  if(e.key==='ArrowLeft')$('.quiz .between.top button:first-child')?.click()
+ }
+ if(view==='cards'&&e.code==='Space'&&e.target===document.body){e.preventDefault();$('.flip')?.click()}
+});
+navigate();
+
+</script>
+</body></html>
