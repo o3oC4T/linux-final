@@ -1,8 +1,21 @@
 # 리눅스 기말노트
 
-[1회 모의고사 시작](https://o3oc4t.github.io/linux-final/#quiz/1) · [강조·판서 암기 카드](https://o3oc4t.github.io/linux-final/#cards/1) · [범위별 연습](https://o3oc4t.github.io/linux-final/#practice) · [핵심 정리](https://o3oc4t.github.io/linux-final/#notes)
+[변형 문제 200개 풀기](https://o3oc4t.github.io/linux-final/#study) · [1회 모의고사 시작](https://o3oc4t.github.io/linux-final/#quiz/1) · [강조·판서 암기 카드](https://o3oc4t.github.io/linux-final/#cards/1) · [범위별 연습](https://o3oc4t.github.io/linux-final/#practice) · [핵심 정리](https://o3oc4t.github.io/linux-final/#notes)
 
 리눅스활용및실습 5장 셸 사용법, 9장 사용자 관리, 15장 보안 기초와 보충 자료를 바탕으로 만든 **기말 대비 예상 문제**입니다. 중간고사 퀴즈의 형식을 참고했습니다. 문항 수와 배점은 연습용입니다.
+
+## 변형 문제 A~J
+
+20가지 유형마다 서로 다른 4지선다 문제를 10개씩 풀 수 있습니다. 한 세트에는 20문항이 있습니다. 기존 모의고사 100문항과 별도로 진도를 저장합니다.
+
+- 보기를 누르면 정답과 해설이 바로 표시됩니다. **다시 풀기**로 재도전하고 **같은 유형 더 풀기**로 다음 변형을 풉니다.
+- **다음 유형**은 같은 세트에서 다음 주제로 이동합니다. 오른쪽의 빠른 풀이는 가릴 수 있습니다. 휴대폰에서는 위쪽의 **유형 목록**으로 주제를 고릅니다.
+- 숫자 1~4로 보기를 고르고 ↓로 변형, ←와 →로 유형을 바꿉니다. H로 빠른 풀이를 접거나 펼칩니다.
+- [특수문자](https://o3oc4t.github.io/linux-final/#study/1/A) · [리다이렉션](https://o3oc4t.github.io/linux-final/#study/3/A) · [해시](https://o3oc4t.github.io/linux-final/#study/5/A) · [악성 셸 스크립트](https://o3oc4t.github.io/linux-final/#study/6/A) · [회복력](https://o3oc4t.github.io/linux-final/#study/7/A) · [방화벽 이상규칙](https://o3oc4t.github.io/linux-final/#study/8/A) · [네트워크 판서](https://o3oc4t.github.io/linux-final/#study/9/A)
+
+## 회차별 모의고사
+
+새 모의고사의 4지선다는 보기 선택과 동시에 결과를 보여 줍니다. 제출할 때까지 답을 숨기려면 **바로 채점**을 끄세요. 최종 점수와 모의고사 오답은 제출할 때 기록됩니다.
 
 | 모의고사 | 4지선다 | 명령어 쓰기 | 서술형 |
 | --- | ---: | ---: | ---: |
